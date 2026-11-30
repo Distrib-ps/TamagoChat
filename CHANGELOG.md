@@ -1,3 +1,9 @@
+## [1.6.0](https://github.com/Distrib-ps/TamagoChat/compare/v1.5.0...v1.6.0) (2026-11-30)
+
+### Features
+
+* garde-robe pour habiller le chat ([#13](https://github.com/Distrib-ps/TamagoChat/issues/13)) ([9a7efe7](https://github.com/Distrib-ps/TamagoChat/commit/9a7efe7eff81cb20b1e99f9e143f2fcbee01b1bc))
+
 ## [1.5.0](https://github.com/Distrib-ps/TamagoChat/compare/v1.4.1...v1.5.0) (2026-11-26)
 
 ### Features
