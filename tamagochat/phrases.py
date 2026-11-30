@@ -41,6 +41,7 @@ PHRASE_CATEGORIES = [
     ("dizzy", "Après avoir couru après sa queue"),
     ("cross_eyed", "Quand il louche sur une coccinelle"),
     ("cross_eyed_end", "Quand la coccinelle s'envole"),
+    ("dressed", "Quand on l'habille"),
 ]
 
 PHRASES = {
@@ -119,6 +120,8 @@ PHRASES = {
                    "Bouge pas... bouge pas...", "Coucou la coccinelle !"],
     "cross_eyed_end": ["Je louchais, moi ?", "Revieeens !", "Elle était mignonne.",
                        "Mes yeux sont revenus ?"],
+    "dressed": ["Je suis trop beau !", "Ça me va bien, non ?", "Très chic.", "Prends-moi en photo !",
+                "La classe, hein ?"],
 }
 NEED_PHRASE = {"satiete": "hungry", "hydratation": "thirsty",
                "bonheur": "bored", "energie": "tired"}

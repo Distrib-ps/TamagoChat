@@ -9,7 +9,7 @@ import re
 import threading
 import urllib.request
 
-from . import desktop, ed25519
+from . import accessories, desktop, ed25519
 from .config import (APP_VERSION, FLY_POOL, FROZEN, REMOTE_SETTINGS, SERVER_URL, SIDE, SIZES, STATS,
                      TOP, UPDATE_PUBKEY)
 from .phrases import PHRASES, PHRASE_CATEGORIES
@@ -221,6 +221,9 @@ class RemoteMixin:
             if isinstance(v, int) and not isinstance(v, bool) and 0 <= v <= 1440:
                 d[k] = v
                 sched()
+        if "accessories" in s:                # tenue complète choisie dans la page admin
+            d["accessories"] = accessories.clean(s["accessories"])
+            self.last_scene = None
         if s.get("size") in SIZES and s["size"] != d["size"]:
             d["size"] = s["size"]
             self.apply_size(keep_ground=self.state != "hidden")   # caché : ne pas le montrer

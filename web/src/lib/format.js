@@ -1,4 +1,6 @@
-import { ACTION_ICON, ACTION_LABEL, SET_LABEL, STAT_LABEL, phraseLabels } from "../constants.js";
+import { ACCESSORY_SLOTS, ACTION_ICON, ACTION_LABEL, SET_LABEL, STAT_LABEL, phraseLabels } from "../constants.js";
+
+const ACCESSORY_LABEL = Object.fromEntries(ACCESSORY_SLOTS.flatMap(([, , items]) => items));
 
 export function ago(ts, now) {
   if (!ts) return "jamais";
@@ -21,6 +23,10 @@ export function describeSetting(k, v) {
   if (k === "autowalk" || k === "topmost") return `${SET_LABEL[k]} : ${v ? "oui" : "non"}`;
   if (k === "chatter_s") return `${SET_LABEL[k]} : ${v ? "~" + fmtDelay(v) : "jamais"}`;
   if (k === "crazy_min" || k === "flies_min") return `${SET_LABEL[k]} : ${v ? "~" + v + " min" : "désactivé"}`;
+  if (k === "accessories") {
+    const worn = Object.values(v || {}).map((item) => (ACCESSORY_LABEL[item] || item).toLowerCase());
+    return worn.length ? `tenue : ${worn.join(", ")}` : "tenue : rien";
+  }
   return `${SET_LABEL[k] || k} : ${v}`;
 }
 

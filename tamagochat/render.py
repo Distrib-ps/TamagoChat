@@ -6,7 +6,7 @@ On ne redessine que quand la scène change (le plus souvent, seule la fenêtre b
 """
 import itertools
 
-from . import sprites as sp
+from . import accessories, sprites as sp
 from .config import CH, SIDE, TOP
 
 
@@ -111,6 +111,29 @@ class RenderMixin:
                 self.runs[key] = pixel_runs(build())
             draw_runs(self.canvas, self.runs[key], self.S, x, y)
 
+    def outfit_pose(self, key):
+        """(pose pour accessories.dress, lignes d'étirement) selon le sprite du chat."""
+        kind = key[0]
+        if kind == "sleep":
+            return "loaf", 0
+        if kind == "walk":
+            return ("side", key[2]), 0
+        if kind == "stretch":
+            return "front", key[1]
+        return "front", 0                  # assis, toilette, loucher...
+
+    def dressed(self, key, build, lift):
+        """Le même sprite avec la tenue du chat (chapeau, lunettes...), un peu plus haut s'il
+        porte un chapeau."""
+        outfit = accessories.clean(self.data.get("accessories"))
+        if not outfit:
+            return key, build, lift
+        pose, stretch = self.outfit_pose(key)
+        look = tuple(sorted(outfit.items()))
+        return (("dressed", key, look),
+                lambda: accessories.dress(build(), pose, outfit, stretch),
+                lift + accessories.headroom(pose, outfit))
+
     def compose(self):
         """La scène : gamelle, chat, pelote et particules."""
         st = self.state
@@ -127,6 +150,7 @@ class RenderMixin:
             key, build, lift = reaction
         else:
             (key, build), lift = self.cat_sprite(), 0
+        key, build, lift = self.dressed(key, build, lift)
         self.blit(key, build, SIDE, TOP - lift)
         for key, build, ux, uy in self.reaction_extras():
             self.blit(key, build, ux, uy)

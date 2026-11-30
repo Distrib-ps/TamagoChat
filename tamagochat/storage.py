@@ -5,6 +5,7 @@ import time
 import traceback
 
 from .config import DATA_DIR, DEFAULTS, LOG_FILE, SAVE_FILE, STATS
+from .accessories import clean as clean_outfit
 from .phrases import PHRASES
 
 
@@ -29,6 +30,8 @@ def load_save():
                 if isinstance(v, dict):
                     data["phrases"] = {key: [str(p) for p in lst] for key, lst in v.items()
                                        if key in PHRASES and isinstance(lst, list)}
+            elif k == "accessories":
+                data["accessories"] = clean_outfit(v)
             elif k in data:
                 data[k] = v
         if saved.get("silent") and "chatter_s" not in saved:  # ancien "mode silencieux"

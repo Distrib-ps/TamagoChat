@@ -47,6 +47,7 @@ class MenuMixin:
             Item("Voir son état...", self.open_stats, icon="stats"),
             Item("Le renommer...", self.open_rename, icon="rename"),
             Item("Ses phrases...", self.open_phrases, icon="phrases"),
+            Item("L'habiller...", self.open_wardrobe, icon="hat"),
         ]
         if SERVER_URL and d["remote_messages"]:
             items.append(Item("Envoyer un message...", self.open_reply, icon="message"))

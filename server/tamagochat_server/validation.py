@@ -3,7 +3,7 @@ import json
 import re
 
 from .errors import BadRequest
-from .settings import ACTIONS, MAX_PHRASES_JSON, SIZES, STAT_KEYS
+from .settings import ACCESSORY_SLOTS, ACTIONS, MAX_PHRASES_JSON, SIZES, STAT_KEYS
 
 
 def sha256(s):
@@ -51,6 +51,10 @@ def clean_settings(s, with_name):
             out[k] = s[k]
     if s.get("size") in SIZES:
         out["size"] = s["size"]
+    if isinstance(s.get("accessories"), dict):          # tenue : {emplacement: accessoire}
+        out["accessories"] = {k: v for k, v in s["accessories"].items()
+                              if k in ACCESSORY_SLOTS and isinstance(v, str)
+                              and re.fullmatch(r"[a-z_]{1,20}", v)}
     return out
 
 
