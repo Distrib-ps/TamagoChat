@@ -93,6 +93,39 @@ class TestMenuIcons(unittest.TestCase):
             self.assertIn(f'  {key}: "{color}",', web)
 
 
+class TestWardrobe(unittest.TestCase):
+    def test_every_outfit_fits_every_pose(self):
+        from tamagochat import accessories as acc
+        for name, views in acc.ART.items():
+            for view, (rows, x, y) in views.items():
+                self.assertEqual(len({len(r) for r in rows}), 1, (name, view))
+                self.assertTrue(set("".join(rows)) <= set(sprites.PALETTE) | {"."}, name)
+        poses = [("front", sprites.make_sit()), ("loaf", sprites.make_sleep()),
+                 (("side", "right"), sprites.make_walk(0, "right")),
+                 (("side", "left"), sprites.make_walk(1, "left"))]
+        everything = {slot: list(items)[-1] for slot, (_, items) in acc.SLOTS.items()}
+        for pose, rows in poses:
+            dressed = acc.dress(rows, pose, everything)
+            self.assertEqual({len(r) for r in dressed}, {31})
+            self.assertEqual(len(dressed), 24 + acc.headroom(pose, everything))
+        self.assertEqual(acc.dress(sprites.make_sit(), "front", {}), sprites.make_sit())
+        self.assertEqual(acc.clean({"hat": "party", "hat2": "x", "neck": "inconnu", "body": 3}),
+                         {"hat": "party"})
+
+    def test_web_and_server_know_the_wardrobe(self):
+        from tamagochat.accessories import SLOTS
+        root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        with open(os.path.join(root, "web", "src", "constants.js"), encoding="utf-8") as f:
+            web = f.read()
+        with open(os.path.join(root, "server", "tamagochat_server", "settings.py"), encoding="utf-8") as f:
+            server = f.read()
+        for slot, (label, items) in SLOTS.items():
+            self.assertIn(f'["{slot}", "{label}", [', web)
+            self.assertIn(f'"{slot}"', server)
+            for item, text in items.items():
+                self.assertIn(f'["{item}", "{text}"]', web)
+
+
 class TestPhrases(unittest.TestCase):
     def test_every_category_has_phrases(self):
         self.assertEqual({k for k, _ in PHRASE_CATEGORIES}, set(PHRASES))

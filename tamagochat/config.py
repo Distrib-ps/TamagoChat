@@ -58,7 +58,8 @@ FLY_PRESETS = [("Désactivées", 0), ("Rarement (~20 min)", 20),
 FLY_LIFETIME = 45      # secondes avant qu'une mouche s'envole
 FLY_POOL = 5           # mouches max en même temps
 # réglages modifiables depuis la page admin (si le propriétaire l'autorise)
-REMOTE_SETTINGS = ("autowalk", "chatter_s", "crazy_min", "flies_min", "topmost", "size")
+REMOTE_SETTINGS = ("autowalk", "chatter_s", "crazy_min", "flies_min", "topmost", "size",
+                   "accessories")
 
 DEFAULTS = {
     "name": "Minou",
@@ -72,6 +73,7 @@ DEFAULTS = {
     "topmost": True,
     "size": "Moyen",
     "phrases": {},   # catégories personnalisées : {clé: [phrases]}
+    "accessories": {},   # tenue : {emplacement: accessoire} (voir accessories.py)
     "remote_messages": True,   # recevoir messages / actions envoyés depuis le serveur
     "auto_update": True,
     "remote_settings": True,   # autoriser réglages / phrases / jauges modifiés à distance

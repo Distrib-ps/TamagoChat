@@ -29,6 +29,14 @@ export const CHATTER = [[30, "Très souvent (~30 s)"], [60, "Souvent (~1 min)"],
 export const CRAZY = [[0, "Désactivé"], [30, "Rarement (~30 min)"], [10, "Parfois (~10 min)"], [3, "Souvent (~3 min)"]];
 export const FLIES = [[0, "Désactivées"], [20, "Rarement (~20 min)"], [8, "Parfois (~8 min)"], [3, "Souvent (~3 min)"]];
 export const SIZES = ["Petit", "Moyen", "Grand"];
+
+// Garde-robe : copie de tamagochat/accessories.py (SLOTS), vérifiée par les tests
+export const ACCESSORY_SLOTS = [
+  ["hat", "Tête", [["party", "Chapeau de fête"], ["santa", "Bonnet de Noël"], ["crown", "Couronne"], ["tophat", "Haut-de-forme"]]],
+  ["glasses", "Yeux", [["round", "Lunettes rondes"], ["sun", "Lunettes de soleil"], ["heart", "Lunettes cœur"]]],
+  ["neck", "Cou", [["bowtie", "Nœud papillon"], ["scarf", "Écharpe"], ["bell", "Collier à grelot"]]],
+  ["body", "Corps", [["stripes", "Pull rayé"], ["blue", "Pull bleu"]]],
+];
 export const SET_LABEL = { name: "Nom", autowalk: "Promenade", topmost: "Premier plan", size: "Taille",
   chatter_s: "Phrases spontanées", crazy_min: "Mode FOU", flies_min: "Mouches" };
 

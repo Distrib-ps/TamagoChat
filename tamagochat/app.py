@@ -8,7 +8,7 @@ import secrets
 import time
 import tkinter as tk
 
-from . import desktop
+from . import accessories, desktop
 from .actions import ActionsMixin
 from .behavior import BehaviorMixin
 from .bubble import Bubble
@@ -68,6 +68,7 @@ class App(BehaviorMixin, ActionsMixin, HuntMixin, ReactionsMixin, RemoteMixin, R
         self.yarn = None
         self.stats_win = None
         self.phrases_win = None
+        self.wardrobe_win = None
         self.crazy = None
         self.after_land = None
         self.last_clock = time.time()
@@ -203,7 +204,7 @@ class App(BehaviorMixin, ActionsMixin, HuntMixin, ReactionsMixin, RemoteMixin, R
         wins += [f.win for f in self.flies if f.state != "dead"]
         if self.bubble.visible:
             wins.append(self.bubble.win)
-        for w in (self.stats_win, self.phrases_win, self.reply_win):
+        for w in (self.stats_win, self.phrases_win, self.reply_win, self.wardrobe_win):
             if w is not None and w.winfo_exists():
                 wins.append(w)
         desktop.keep_on_top(wins)
@@ -217,6 +218,13 @@ class App(BehaviorMixin, ActionsMixin, HuntMixin, ReactionsMixin, RemoteMixin, R
             col, row = 12, 1
             if self.state == "stretch":      # la tête monte quand il s'étire
                 row -= self.stretch_pose()[0]
+        pose = ("loaf" if self.state == "sleep" else
+                ("side", self.facing) if self.uses_walk_sprite() else "front")
+        hat = accessories.hat_top(pose, self.data.get("accessories"))
+        if hat is not None:                  # la bulle passe au-dessus du chapeau
+            if self.state == "stretch":
+                hat -= self.stretch_pose()[0]
+            row = min(row, hat - 1)
         return self.x + (SIDE + col) * self.S, self.y + (TOP + row) * self.S
 
     # ---------------------------------------------------------- boucle

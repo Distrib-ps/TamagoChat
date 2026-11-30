@@ -1,8 +1,11 @@
-"""Fenêtres annexes : état, renommer, phrases, fréquence des phrases, message à envoyer."""
+"""Fenêtres annexes : état, renommer, phrases, garde-robe, fréquence des phrases, message."""
+import random
 import tkinter as tk
 from tkinter import messagebox, ttk
 
-from . import desktop
+from . import accessories, desktop, sprites as sp
+from . import theme as th
+from .render import draw_runs, pixel_runs
 from .config import ICON_FILE, STATS, STAT_COLORS, STAT_LABELS
 from .phrases import PHRASE_CATEGORIES
 
@@ -57,6 +60,81 @@ class DialogsMixin:
             w.after(500, refresh)
 
         refresh()
+
+    def open_wardrobe(self):
+        """Garde-robe : aperçu du chat habillé et, pour chaque emplacement, l'accessoire choisi
+        (flèches pour en changer). Chaque changement s'applique tout de suite."""
+        if self.wardrobe_win and self.wardrobe_win.winfo_exists():
+            self.wardrobe_win.lift()
+            return
+        w = self.wardrobe_win = tk.Toplevel(self.root)
+        w.title(f"La garde-robe de {self.data['name']}")
+        w.resizable(False, False)
+        w.attributes("-topmost", True)
+        w.configure(bg=th.PAPER)
+        try:
+            w.iconbitmap(ICON_FILE)
+        except Exception:
+            pass
+        s = max(3, round(5 * self.dpi))
+        hat_room = max(accessories.headroom("front", {"hat": h}) for h in accessories.SLOTS["hat"][1])
+        c = tk.Canvas(w, width=31 * s, height=(24 + hat_room) * s, bg=th.PAPER, highlightthickness=0)
+        c.grid(row=0, column=0, columnspan=4, padx=20, pady=(16, 8))
+        names = {}
+        font = desktop.font(10)
+        button = dict(bg=th.PAPER, fg=th.INK, activebackground=th.HOVER, activeforeground=th.INK,
+                      relief="solid", bd=1, font=desktop.font(10, "bold"), cursor="hand2")
+
+        def outfit():
+            return accessories.clean(self.data.get("accessories"))
+
+        def redraw():
+            c.delete("all")
+            o = outfit()
+            rows = accessories.dress(sp.make_sit("happy", "normal", "up"), "front", o)
+            draw_runs(c, pixel_runs(rows), s, 0, (24 + hat_room - len(rows)) * s)
+            for slot, (_, items) in accessories.SLOTS.items():
+                names[slot].set(items.get(o.get(slot), "Aucun"))
+
+        def wear(new, react=True):
+            self.data["accessories"] = accessories.clean(new)
+            self.save()
+            self.push_state()                 # la page admin voit tout de suite la tenue
+            redraw()
+            if react and self.state not in ("sleep", "hidden"):
+                self.say("dressed", chance=0.35)
+
+        def cycle(slot, step):
+            choices = [None] + list(accessories.SLOTS[slot][1])
+            o = outfit()
+            o[slot] = choices[(choices.index(o.get(slot)) + step) % len(choices)]
+            wear({k: v for k, v in o.items() if v})
+
+        def surprise():
+            wear({slot: random.choice(list(items)) for slot, (_, items) in accessories.SLOTS.items()
+                  if random.random() < 0.7})
+
+        for i, (slot, (label, _)) in enumerate(accessories.SLOTS.items(), start=1):
+            names[slot] = tk.StringVar()
+            tk.Label(w, text=label, font=font, bg=th.PAPER, fg=th.INK, anchor="w").grid(
+                row=i, column=0, sticky="w", padx=(20, 10), pady=3)
+            tk.Button(w, text="<", width=2, command=lambda sl=slot: cycle(sl, -1), **button).grid(
+                row=i, column=1, pady=3)
+            tk.Label(w, textvariable=names[slot], font=font, bg=th.PAPER, fg=th.INK, width=18).grid(
+                row=i, column=2, padx=6)
+            tk.Button(w, text=">", width=2, command=lambda sl=slot: cycle(sl, 1), **button).grid(
+                row=i, column=3, padx=(0, 20), pady=3)
+        row = len(accessories.SLOTS) + 1
+        actions = tk.Frame(w, bg=th.PAPER)
+        actions.grid(row=row, column=0, columnspan=4, pady=(12, 16))
+        tk.Button(actions, text="Au hasard", command=surprise, padx=10, **button).pack(side="left", padx=4)
+        tk.Button(actions, text="Tout enlever", command=lambda: wear({}, react=False), padx=10,
+                  **button).pack(side="left", padx=4)
+        w.bind("<Escape>", lambda _: w.destroy())
+        redraw()
+        x, y = self.root.winfo_pointerxy()
+        w.geometry(f"+{max(0, x - 180)}+{max(0, y - 420)}")
+        w.after(50, w.focus_force)
 
     def open_rename(self):
         w = tk.Toplevel(self.root)

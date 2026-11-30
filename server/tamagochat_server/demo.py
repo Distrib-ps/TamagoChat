@@ -18,7 +18,8 @@ PHRASES = {
     "custom": [],
 }
 SETTINGS = {"autowalk": True, "topmost": True, "chatter_s": 180, "crazy_min": 10,
-            "flies_min": 8, "size": "Moyen"}
+            "flies_min": 8, "size": "Moyen",
+            "accessories": {"hat": "party", "glasses": "round", "neck": "bowtie"}}
 # (nom, version, en ligne, état, accepte les réglages à distance)
 DEMO = (
     ("Minou", "1.3.0", True, "idle", True),
