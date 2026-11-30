@@ -9,11 +9,12 @@ from .sprites import flip, overlay, pad
 # emplacement -> (libellé, {accessoire: libellé})
 SLOTS = {
     "hat": ("Tête", {"party": "Chapeau de fête", "santa": "Bonnet de Noël", "crown": "Couronne",
-                     "tophat": "Haut-de-forme"}),
+                     "tophat": "Haut-de-forme", "headphones": "Casque audio", "ribbon": "Nœud"}),
     "glasses": ("Yeux", {"round": "Lunettes rondes", "sun": "Lunettes de soleil",
-                         "heart": "Lunettes cœur"}),
-    "neck": ("Cou", {"bowtie": "Nœud papillon", "scarf": "Écharpe", "bell": "Collier à grelot"}),
-    "body": ("Corps", {"stripes": "Pull rayé", "blue": "Pull bleu"}),
+                         "heart": "Lunettes cœur", "monocle": "Monocle"}),
+    "neck": ("Cou", {"bowtie": "Nœud papillon", "scarf": "Écharpe", "bell": "Collier à grelot",
+                     "tie": "Cravate"}),
+    "body": ("Corps", {"stripes": "Pull rayé", "blue": "Pull bleu", "pink": "Pull rose"}),
 }
 SLOT_ORDER = ("body", "neck", "glasses", "hat")      # ordre de dessin : le chapeau par-dessus tout
 
@@ -140,12 +141,71 @@ BELL_SIDE = [
     "...KK...",
 ]
 
+HEADPHONES = [                         # arceau par-dessus la tête, écouteurs sur les côtés
+    "......KKKKKKKKKKKK......",
+    "....KKkkkkkkkkkkkkKK....",
+    "...KkKK..........KKkK...",
+    "..KkK..............KkK..",
+    "..KkK..............KkK..",
+    ".KkK................KkK.",
+    "KKKK................KKKK",
+    "KMmK................KmMK",
+    "KMmK................KmMK",
+    "KMmK................KmMK",
+    "KMmK................KmMK",
+    "KKKK................KKKK",
+]
+HEADPHONES_SIDE = [
+    "..KKKKK.",
+    ".KkkkkkK",
+    "KkK.....",
+    "KkK.....",
+    "KKKK....",
+    "KMmK....",
+    "KMmK....",
+    "KMmK....",
+    "KKKK....",
+]
+RIBBON = [                             # noeud rose sur l'oreille gauche
+    "KK...KK",
+    "KYK.KYK",
+    "KYyKyYK",
+    "KYK.KYK",
+    "KK...KK",
+]
+MONOCLE = [
+    "KGGK..",
+    "G..G..",
+    "G..G..",
+    "G..G..",
+    "KGGK..",
+    "...K..",
+    "....K.",
+    "....K.",
+    ".....K",
+]
+MONOCLE_SIDE = [".GG.", "G..G", "G..G", ".GG."]
+TIE = [
+    "KBBK",
+    ".KK.",
+    "KBbK",
+    "KbBK",
+    "KBbK",
+    "KbBK",
+    ".KK.",
+]
+TIE_SIDE = ["KBK", ".K.", "KbK", "KBK", ".K."]
+
 # accessoire -> {"front": (dessin, x, y), "side": (dessin, x, y)}
 ART = {
     "party": {"front": (PARTY, 8, -2), "side": (PARTY, 18, -1)},
     "santa": {"front": (SANTA, 6, -2), "side": (SANTA, 16, -1)},
     "crown": {"front": (CROWN, 8, 0), "side": (CROWN, 18, 1)},
     "tophat": {"front": (TOPHAT, 7, -2), "side": (TOPHAT, 17, -1)},
+    "headphones": {"front": (HEADPHONES, 0, -1), "side": (HEADPHONES_SIDE, 18, 3)},
+    "ribbon": {"front": (RIBBON, 0, 0), "side": (RIBBON, 15, 2)},
+    "monocle": {"front": (MONOCLE, 16, 6), "side": (MONOCLE_SIDE, 23, 8)},
+    "tie": {"front": (TIE, 10, 14), "side": (TIE_SIDE, 21, 14)},
     "round": {"front": (GLASSES_FRAME, 4, 6), "side": (GLASSES_SIDE["round"], 19, 8)},
     "sun": {"front": (SUNGLASSES, 4, 6), "side": (GLASSES_SIDE["sun"], 19, 8)},
     "heart": {"front": (HEART_GLASSES, 3, 6), "side": (GLASSES_SIDE["heart"], 19, 8)},
@@ -155,7 +215,7 @@ ART = {
 }
 
 # pulls : couleur des lignes, en alternance (motif rayé) ; le contour (K) reste
-SWEATERS = {"stripes": ("R", "W"), "blue": ("B", "B", "b")}
+SWEATERS = {"stripes": ("R", "W"), "blue": ("B", "B", "b"), "pink": ("Y", "y")}
 FUR = set("ODLW")
 # zone du corps recolorée : (lignes, colonnes) selon la pose
 BODY_ZONE = {"front": (range(14, 21), range(0, 24)), "loaf": (range(18, 22), range(0, 24)),
