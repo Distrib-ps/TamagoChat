@@ -130,8 +130,9 @@ class RenderMixin:
             return key, build, lift
         pose, stretch = self.outfit_pose(key)
         look = tuple(sorted(outfit.items()))
-        return (("dressed", key, look),
-                lambda: accessories.dress(build(), pose, outfit, stretch),
+        frame = (self.t // 10) % 2 if "garland" in outfit.values() else 0     # la guirlande clignote
+        return (("dressed", key, look, frame),
+                lambda: accessories.dress(build(), pose, outfit, stretch, frame),
                 lift + accessories.headroom(pose, outfit))
 
     def compose(self):
@@ -151,6 +152,12 @@ class RenderMixin:
         else:
             (key, build), lift = self.cat_sprite(), 0
         key, build, lift = self.dressed(key, build, lift)
+        art = {"heart": sp.HEART, "zzz": sp.ZZZ, "sparkle": sp.SPARKLE, "dust": sp.DUST,
+               "snow": sp.FLAKE, "snow_big": sp.FLAKE_BIG}
+        snow = [p for p in self.particles if p["kind"] in ("snow", "snow_big")]
+        for p in snow:                   # la neige tombe derrière le chat : elle ne le cache jamais
+            rows = art[p["kind"]]
+            self.blit((p["kind"],), lambda rows=rows: rows, p["x"], p["y"])
         self.blit(key, build, SIDE, TOP - lift)
         for key, build, ux, uy in self.reaction_extras() + self.christmas_extras():
             self.blit(key, build, ux, uy)
@@ -158,8 +165,8 @@ class RenderMixin:
             ux = (self.yarn["x"] - self.x) / self.S - 4
             uy = CH - 7 - self.yarn["h"] / self.S
             self.blit(("yarn",), lambda: sp.YARN, ux, uy)
-        art = {"heart": sp.HEART, "zzz": sp.ZZZ, "sparkle": sp.SPARKLE, "dust": sp.DUST,
-               "snow": sp.FLAKE, "snow_big": sp.FLAKE_BIG}
         for p in self.particles:
+            if p["kind"] in ("snow", "snow_big"):
+                continue
             rows = art[p["kind"]]
             self.blit((p["kind"],), lambda rows=rows: rows, p["x"], p["y"])

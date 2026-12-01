@@ -137,7 +137,7 @@ class TestMacHttps(unittest.TestCase):
 class TestChristmas(unittest.TestCase):
     def test_sprites_and_theme(self):
         for rows in (sprites.FLAKE, sprites.FLAKE_BIG, sprites.GIFT_LID, sprites.GIFT_BOX,
-                     sprites.GIFT_OPEN, sprites.HOLLY):
+                     sprites.GIFT_OPEN, sprites.HOLLY, sprites.make_sleigh(0), sprites.make_sleigh(1, "left")):
             self.assertEqual(len({len(r) for r in rows}), 1)
             self.assertTrue(set("".join(rows)) <= set(sprites.PALETTE) | {"."})
         self.assertEqual(len(sprites.GIFT_LID[0]), len(sprites.GIFT_BOX[0]))
@@ -154,9 +154,17 @@ class TestChristmas(unittest.TestCase):
         class Cat(ChristmasMixin):
             def __init__(self, on):
                 self.data = {"christmas": on}
-        self.assertEqual(Cat(True).christmas_outfit({}), {"hat": "santa", "neck": "scarf"})
-        self.assertEqual(Cat(True).christmas_outfit({"hat": "crown", "body": "blue"}),
-                         {"hat": "crown", "neck": "scarf", "body": "blue"})
+        from tamagochat import accessories
+        from tamagochat.christmas import LOOKS
+        for _, look in LOOKS.values():                       # tenues de Noël : accessoires connus
+            self.assertEqual(accessories.clean(look), look)
+        santa = Cat(True)
+        santa.data["christmas_look"] = "santa"
+        self.assertEqual(santa.christmas_outfit({}), {"hat": "santa", "body": "santa_suit"})
+        self.assertEqual(santa.christmas_outfit({"hat": "crown", "neck": "bowtie"}),
+                         {"hat": "crown", "body": "santa_suit", "neck": "bowtie"})
+        daily = Cat(True)                                     # une tenue chaque jour
+        self.assertIn(daily.christmas_outfit({}), [look for _, look in LOOKS.values()])
         self.assertEqual(Cat(False).christmas_outfit({"glasses": "sun"}), {"glasses": "sun"})
 
 
