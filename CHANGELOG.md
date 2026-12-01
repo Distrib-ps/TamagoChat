@@ -1,3 +1,9 @@
+## [1.7.1](https://github.com/Distrib-ps/TamagoChat/compare/v1.7.0...v1.7.1) (2026-12-01)
+
+### Bug Fixes
+
+* la bulle de Noël ne perd plus son texte ([#17](https://github.com/Distrib-ps/TamagoChat/issues/17)) ([30d5091](https://github.com/Distrib-ps/TamagoChat/commit/30d50910a7cd8e1c62f46850394dee6d4e371d63))
+
 ## [1.7.0](https://github.com/Distrib-ps/TamagoChat/compare/v1.6.1...v1.7.0) (2026-12-01)
 
 ### Features
