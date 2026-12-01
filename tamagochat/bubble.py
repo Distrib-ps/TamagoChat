@@ -98,6 +98,5 @@ class Bubble:
                          fill=paper, outline="", tags="shape")
         if self.festive:                       # branche de houx dans le coin, en pixel art
             draw_runs(c, self.holly_runs, self.holly_px, w - self.holly_px * (len(sp.HOLLY[0]) + 1),
-                      self.holly_px)
-            c.addtag_all("shape")
+                      self.holly_px, tags="shape")   # « shape » sur le houx seulement, pas sur le texte
         c.tag_raise(self.text_id)
