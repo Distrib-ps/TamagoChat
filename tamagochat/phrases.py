@@ -42,6 +42,8 @@ PHRASE_CATEGORIES = [
     ("cross_eyed", "Quand il louche sur une coccinelle"),
     ("cross_eyed_end", "Quand la coccinelle s'envole"),
     ("dressed", "Quand on l'habille"),
+    ("christmas", "Mode Noël : phrases au hasard"),
+    ("gift", "Mode Noël : quand un cadeau arrive"),
 ]
 
 PHRASES = {
@@ -122,6 +124,10 @@ PHRASES = {
                        "Mes yeux sont revenus ?"],
     "dressed": ["Je suis trop beau !", "Ça me va bien, non ?", "Très chic.", "Prends-moi en photo !",
                 "La classe, hein ?"],
+    "christmas": ["Ho ho ho !", "J'ai été sage cette année, non ?", "Il neige ! Il neige !",
+                  "Je veux une souris en peluche pour Noël.", "Tu crois que le père Noël aime les chats ?",
+                  "Ça sent le sapin...", "J'ai fait ma liste au père Noël : des croquettes. Beaucoup."],
+    "gift": ["Un cadeau !!", "C'est pour moi ?", "Oh ! Un paquet !", "Qu'est-ce qu'il y a dedans ?"],
 }
 NEED_PHRASE = {"satiete": "hungry", "hydratation": "thirsty",
                "bonheur": "bored", "energie": "tired"}

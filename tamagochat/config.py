@@ -74,6 +74,7 @@ DEFAULTS = {
     "size": "Moyen",
     "phrases": {},   # catégories personnalisées : {clé: [phrases]}
     "accessories": {},   # tenue : {emplacement: accessoire} (voir accessories.py)
+    "christmas": False,  # mode Noël (voir christmas.py)
     "remote_messages": True,   # recevoir messages / actions envoyés depuis le serveur
     "auto_update": True,
     "remote_settings": True,   # autoriser réglages / phrases / jauges modifiés à distance

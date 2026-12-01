@@ -55,6 +55,8 @@ class BehaviorMixin:
             self.save()
             self.say_text(f"Tadaa ! Me voilà en version {APP_VERSION} !", priority=True, secs=6)
             return
+        if self.christmas_greeting():
+            return
         if away > 2 * 3600:
             self.say("back")
             return
@@ -90,6 +92,8 @@ class BehaviorMixin:
         if self.data["flies_min"] > 0 and now >= self.fly_next and s["energie"] > 15:
             self.spawn_flies()
             return
+        if self.christmas_decide():                   # mode Noël : un cadeau surprise
+            return
         # phrase spontanée, au plus une fois par délai configuré
         if self.data["chatter_s"] > 0 and now >= self.chatter_next and random.random() < 0.6:
             self.schedule_chatter()
@@ -99,7 +103,11 @@ class BehaviorMixin:
             else:
                 h = time.localtime().tm_hour
                 night = (h >= 23 or h < 5) and random.random() < 0.4
-                self.say("night" if night else "idle")
+                festive = self.christmas() and random.random() < 0.5 and self.christmas_phrase()
+                if festive:
+                    self.say_text(festive)
+                else:
+                    self.say("night" if night else "idle")
             return
         if s["energie"] < 30 and random.random() < 0.15:
             self.set_state("sleep")

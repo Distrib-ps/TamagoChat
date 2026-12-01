@@ -3,6 +3,8 @@ import time
 import tkinter as tk
 
 from . import desktop
+from . import sprites as sp
+from .render import draw_runs, pixel_runs
 
 
 def round_rect(c, x1, y1, x2, y2, r, **kw):
@@ -25,6 +27,9 @@ class Bubble:
         d = app.dpi
         self.pad, self.tail, self.maxw = int(10 * d), int(10 * d), int(230 * d)
         self.font = desktop.font(10)
+        self.festive = bool(app.data.get("christmas"))
+        self.holly_px = max(2, round(2 * d))
+        self.holly_runs = pixel_runs(sp.HOLLY)
         self.visible = False
         self.until = 0
         self.locked_until = 0
@@ -39,11 +44,12 @@ class Bubble:
         self.locked_until = time.time() + secs if priority else 0
         c = self.c
         c.delete("all")
-        self.text_id = c.create_text(self.pad, self.pad, text=text, anchor="nw",
+        holly = self.holly_px * len(sp.HOLLY) // 2 if self.festive else 0   # place pour le houx
+        self.text_id = c.create_text(self.pad, self.pad + holly, text=text, anchor="nw",
                                      width=self.maxw, font=self.font, fill="#3b2a22")
         x1, y1, x2, y2 = c.bbox(self.text_id)
-        self.w = (x2 - x1) + 2 * self.pad
-        self.h = (y2 - y1) + 2 * self.pad
+        self.w = max((x2 - x1) + 2 * self.pad, 2 * self.holly_px * len(sp.HOLLY[0]) if holly else 0)
+        self.h = (y2 - y1) + 2 * self.pad + holly
         c.config(width=self.w + 2, height=self.h + self.tail + 2)
         self.until = time.time() + secs
         self.visible = True
@@ -84,10 +90,14 @@ class Bubble:
         c = self.c
         c.delete("shape")
         w, h, t = self.w, self.h, self.tail
-        ink, paper = "#3b2a22", "#ffffff"
+        ink, paper = ("#c8323c" if self.festive else "#3b2a22"), "#ffffff"
         c.create_polygon(tx - t, h - 4, tx + t * 0.4, h - 4, tx - t * 0.6, h + t - 1,
                          fill=paper, outline=ink, width=2, tags="shape")
         round_rect(c, 1, 1, w, h, 14, fill=paper, outline=ink, width=2, tags="shape")
         c.create_polygon(tx - t + 3, h - 6, tx + t * 0.4 - 2, h - 6, tx - t * 0.6 + 1, h + t - 5,
                          fill=paper, outline="", tags="shape")
+        if self.festive:                       # branche de houx dans le coin, en pixel art
+            draw_runs(c, self.holly_runs, self.holly_px, w - self.holly_px * (len(sp.HOLLY[0]) + 1),
+                      self.holly_px)
+            c.addtag_all("shape")
         c.tag_raise(self.text_id)

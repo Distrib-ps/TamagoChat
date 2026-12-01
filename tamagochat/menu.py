@@ -40,6 +40,7 @@ class MenuMixin:
             Item("Le calmer !" if self.state == "crazy" else "Crise de folie !", self.act_crazy,
                  icon="crazy"),
             Item("Lâcher des mouches", lambda: self.spawn_flies(manual=True), icon="flies"),
+            *([Item("Offrir un cadeau", self.start_gift, icon="gift")] if self.christmas() else []),
             Item("Réactions", icon="star", items=[
                 Item(label, lambda k=kind: self.start_reaction(k))
                 for kind, label in REACTION_LABELS.items()]),
@@ -77,6 +78,7 @@ class MenuMixin:
             Item("Fréquence des phrases spontanées", items=chatter),
             Item("Mode FOU", items=crazy),
             Item("Mouches", items=flies),
+            Item("Mode Noël", lambda: self.set_christmas(not self.christmas()), check=self.christmas()),
             SEPARATOR,
         ]
         if SERVER_URL:            # options inutiles sans serveur (voir local_config.example.py)

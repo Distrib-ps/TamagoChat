@@ -178,6 +178,28 @@ ICONS = {
         ".KKKKKKK.",
         ".........",
     ],
+    "tree": [
+        "....G....",
+        "...KVK...",
+        "..KVvVK..",
+        "..KVRVK..",
+        ".KVvVGVK.",
+        ".KVVRVVK.",
+        "KVGVVVvVK",
+        "KKKKCKKKK",
+        "....C....",
+    ],
+    "gift": [
+        "..GG.GG..",
+        "...GGG...",
+        "KKKKGKKKK",
+        "KRrRGRRRK",
+        "KKKKGKKKK",
+        "KRRRGRRRK",
+        "KGGGGGGGK",
+        "KRRRGRRRK",
+        "KKKKKKKKK",
+    ],
 }
 
 SIZE = 9

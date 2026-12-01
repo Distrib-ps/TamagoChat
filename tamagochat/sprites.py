@@ -25,6 +25,8 @@ PALETTE = {
     "y": "#f08cc0",  # pelote clair
     "Z": "#7b8cff",  # Zzz
     "G": "#ffd84a",  # étoile / poisson
+    "V": "#2f8a46",  # vert sapin / houx
+    "v": "#6cc070",  # vert clair
     "k": "#26262e",  # corps de mouche
     "F": "#cfe6f5",  # ailes de mouche
     "f": "#e8455a",  # yeux de mouche
@@ -336,6 +338,52 @@ def make_stretch(extra, yawn=False):
     canvas = overlay(canvas, TAIL_UP, 21, 12 + extra)
     canvas = overlay(canvas, body, 0, 0)
     return _sit_face(canvas, "closed", FACE_YAWN if yawn else FACE_MOUTH)
+
+
+# ---------------------------------------------------------------- Noël
+FLAKE = [                              # petit flocon
+    ".S.",
+    "SFS",
+    ".S.",
+]
+FLAKE_BIG = [                          # flocon étoilé
+    "S.S.S",
+    ".SFS.",
+    "SFSFS",
+    ".SFS.",
+    "S.S.S",
+]
+GIFT_LID = [                           # couvercle du cadeau, avec son noeud doré
+    "..GG.GG..",
+    "...GGG...",
+    "KKKKGKKKK",
+    "KRrRGRRRK",
+    "KKKKGKKKK",
+]
+GIFT_BOX = [
+    "KRRRGRRRK",
+    "KRrRGRRRK",
+    "KGGGGGGGK",
+    "KRRRGRRRK",
+    "KRRRGRRRK",
+    "KKKKKKKKK",
+]
+GIFT_OPEN = [                          # boîte ouverte, vue un peu de dessus
+    "KKKKKKKKK",
+    "KkkkkkkkK",
+    "KRRRGRRRK",
+    "KGGGGGGGK",
+    "KRRRGRRRK",
+    "KKKKKKKKK",
+]
+HOLLY = [                              # branche de houx (coin de la bulle)
+    "VV.....VV",
+    "VvV...VvV",
+    ".VvV.VvV.",
+    "..VVRVV..",
+    "...RRR...",
+    "....R....",
+]
 
 
 # ---------------------------------------------------------------- accessoires

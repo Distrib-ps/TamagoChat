@@ -134,6 +134,32 @@ class TestMacHttps(unittest.TestCase):
         self.assertGreater(macos.ssl_context().cert_store_stats()["x509_ca"], 50)
 
 
+class TestChristmas(unittest.TestCase):
+    def test_sprites_and_theme(self):
+        for rows in (sprites.FLAKE, sprites.FLAKE_BIG, sprites.GIFT_LID, sprites.GIFT_BOX,
+                     sprites.GIFT_OPEN, sprites.HOLLY):
+            self.assertEqual(len({len(r) for r in rows}), 1)
+            self.assertTrue(set("".join(rows)) <= set(sprites.PALETTE) | {"."})
+        self.assertEqual(len(sprites.GIFT_LID[0]), len(sprites.GIFT_BOX[0]))
+        from tamagochat import theme
+        theme.set_festive(True)
+        self.assertTrue(theme.festive)
+        self.assertEqual(theme.PAPER, theme.FESTIVE["PAPER"])
+        theme.set_festive(False)
+        self.assertEqual(theme.PAPER, theme.DEFAULT["PAPER"])
+
+    def test_christmas_outfit_keeps_chosen_items(self):
+        from tamagochat.christmas import ChristmasMixin
+
+        class Cat(ChristmasMixin):
+            def __init__(self, on):
+                self.data = {"christmas": on}
+        self.assertEqual(Cat(True).christmas_outfit({}), {"hat": "santa", "neck": "scarf"})
+        self.assertEqual(Cat(True).christmas_outfit({"hat": "crown", "body": "blue"}),
+                         {"hat": "crown", "neck": "scarf", "body": "blue"})
+        self.assertEqual(Cat(False).christmas_outfit({"glasses": "sun"}), {"glasses": "sun"})
+
+
 class TestPhrases(unittest.TestCase):
     def test_every_category_has_phrases(self):
         self.assertEqual({k for k, _ in PHRASE_CATEGORIES}, set(PHRASES))
