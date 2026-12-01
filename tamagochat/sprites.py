@@ -25,6 +25,8 @@ PALETTE = {
     "y": "#f08cc0",  # pelote clair
     "Z": "#7b8cff",  # Zzz
     "G": "#ffd84a",  # étoile / poisson
+    "V": "#2f8a46",  # vert sapin / houx
+    "v": "#6cc070",  # vert clair
     "k": "#26262e",  # corps de mouche
     "F": "#cfe6f5",  # ailes de mouche
     "f": "#e8455a",  # yeux de mouche
@@ -336,6 +338,91 @@ def make_stretch(extra, yawn=False):
     canvas = overlay(canvas, TAIL_UP, 21, 12 + extra)
     canvas = overlay(canvas, body, 0, 0)
     return _sit_face(canvas, "closed", FACE_YAWN if yawn else FACE_MOUTH)
+
+
+# ---------------------------------------------------------------- Noël
+FLAKE = [                              # petit flocon
+    ".S.",
+    "SFS",
+    ".S.",
+]
+FLAKE_BIG = [                          # flocon étoilé
+    "S.S.S",
+    ".SFS.",
+    "SFSFS",
+    ".SFS.",
+    "S.S.S",
+]
+GIFT_LID = [                           # couvercle du cadeau, avec son noeud doré
+    "..GG.GG..",
+    "...GGG...",
+    "KKKKGKKKK",
+    "KRrRGRRRK",
+    "KKKKGKKKK",
+]
+GIFT_BOX = [
+    "KRRRGRRRK",
+    "KRrRGRRRK",
+    "KGGGGGGGK",
+    "KRRRGRRRK",
+    "KRRRGRRRK",
+    "KKKKKKKKK",
+]
+GIFT_OPEN = [                          # boîte ouverte, vue un peu de dessus
+    "KKKKKKKKK",
+    "KkkkkkkkK",
+    "KRRRGRRRK",
+    "KGGGGGGGK",
+    "KRRRGRRRK",
+    "KKKKKKKKK",
+]
+SLEIGH = [                             # le père Noël dans son traîneau (vers la droite)
+    "....RRR.............",
+    "...RRRRRS...........",
+    "...WWWWW............",
+    "...KPEPK............",
+    "...WWWWW............",
+    "KKKKWWWKKKKKKKKKKK..",
+    "KRRRRRRRRRRRRRRRRK..",
+    "KRRGRRRRRRRRRRRRRK..",
+    ".KRRRRRRRRRRRRRRK...",
+    "..KKKKKKKKKKKKKK....",
+    "..G..........G...G..",
+    ".GGGGGGGGGGGGGGGG...",
+]
+REINDEER_BODY = [                      # renne au galop (vers la droite), sans les pattes
+    "............C.C..",
+    ".............C.C.",
+    ".............CC..",
+    "............KCCK.",
+    "............KCECK",
+    "............KCCCR",
+    "...KKKKKKKKKKCCK.",
+    "..KCCCCCCCCCCCK..",
+    "..KCcCCCCCCcCCK..",
+    "...KCCCCCCCCCK...",
+]
+REINDEER_LEGS = (["...KK.KK..KK.KK..", "...K...K..K...K.."],
+                 ["..KK...KK.KK...KK", "..K.....K.K.....K"])
+
+
+def make_sleigh(frame, facing="right"):
+    """Traîneau + renne relié par une corde avec un grelot ; frame 0/1 = galop."""
+    canvas = pad([], 41, 12)
+    canvas = overlay(canvas, SLEIGH, 0, 0)
+    canvas = overlay(canvas, REINDEER_BODY + REINDEER_LEGS[frame % 2], 24, 0)
+    canvas = points(canvas, [(x, 7, "K") for x in range(18, 27)] + [(22, 8, "G")])
+    return canvas if facing == "right" else flip(canvas)
+
+
+HOLLY = [                              # branche de houx (coin de la bulle)
+    "VV.....VV",
+    "VvV...VvV",
+    ".VvV.VvV.",
+    "..VVRVV..",
+    "...RRR...",
+    "....R....",
+]
 
 
 # ---------------------------------------------------------------- accessoires

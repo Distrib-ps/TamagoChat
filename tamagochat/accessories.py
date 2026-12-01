@@ -9,12 +9,15 @@ from .sprites import flip, overlay, pad
 # emplacement -> (libellé, {accessoire: libellé})
 SLOTS = {
     "hat": ("Tête", {"party": "Chapeau de fête", "santa": "Bonnet de Noël", "crown": "Couronne",
-                     "tophat": "Haut-de-forme", "headphones": "Casque audio", "ribbon": "Nœud"}),
-    "glasses": ("Yeux", {"round": "Lunettes rondes", "sun": "Lunettes de soleil",
-                         "heart": "Lunettes cœur", "monocle": "Monocle"}),
+                     "tophat": "Haut-de-forme", "headphones": "Casque audio", "ribbon": "Nœud",
+                     "elf": "Bonnet de lutin", "antlers": "Bois de renne"}),
+    "glasses": ("Visage", {"round": "Lunettes rondes", "sun": "Lunettes de soleil",
+                         "heart": "Lunettes cœur", "monocle": "Monocle",
+                           "rudolph": "Nez de Rudolph"}),
     "neck": ("Cou", {"bowtie": "Nœud papillon", "scarf": "Écharpe", "bell": "Collier à grelot",
-                     "tie": "Cravate"}),
-    "body": ("Corps", {"stripes": "Pull rayé", "blue": "Pull bleu", "pink": "Pull rose"}),
+                     "tie": "Cravate", "xmas_scarf": "Écharpe de Noël", "garland": "Guirlande lumineuse"}),
+    "body": ("Corps", {"stripes": "Pull rayé", "blue": "Pull bleu", "pink": "Pull rose",
+                       "xmas_sweater": "Pull de Noël", "santa_suit": "Costume de père Noël"}),
 }
 SLOT_ORDER = ("body", "neck", "glasses", "hat")      # ordre de dessin : le chapeau par-dessus tout
 
@@ -196,6 +199,45 @@ TIE = [
 ]
 TIE_SIDE = ["KBK", ".K.", "KbK", "KBK", ".K."]
 
+# ---- Noël
+ELF = [                                # bonnet de lutin vert, bord à damier, grelot au bout
+    "....KKK.....",
+    "...KVVvK....",
+    "..KVVVVvKK..",
+    "..KVVVVVVVKG",
+    ".KVVVVVVVKGG",
+    "KRWRWRWRWRK.",
+    "KWRWRWRWRWK.",
+    ".KKKKKKKKK..",
+]
+ANTLERS = [                            # bois de renne sur un serre-tête
+    ".C..C..........C..C.",
+    ".CC.C..........C.CC.",
+    "..CcC..........CcC..",
+    "...CC..........CC...",
+    "...cC..........Cc...",
+    "...CC..........CC...",
+]
+ANTLER_SIDE = [
+    "C..C..",
+    "CC.C..",
+    ".CcC..",
+    "..CC..",
+    "..cC..",
+    "..CC..",
+]
+RUDOLPH = [".RR.", "RrRR", ".RR."]   # gros nez rouge
+RUDOLPH_SIDE = [".R.", "RrR", ".R."]
+XMAS_SCARF = [r.replace("B", "R").replace("b", "V") for r in SCARF]
+XMAS_SCARF_SIDE = [r.replace("B", "R").replace("b", "V") for r in SCARF_SIDE]
+GARLAND = [                            # fil + ampoules (deux couleurs, qui alternent)
+    "KKKKKKKKKKKKKKKKKK",
+    ".R..G..B..v..R..G.",
+    ".R..G..B..v..R..G.",
+]
+GARLAND_SIDE = ["KKKKKKK", ".R..G..", ".R..G.."]
+BLINK = {"R": "G", "G": "B", "B": "v", "v": "R"}     # couleurs suivantes quand ça clignote
+
 # accessoire -> {"front": (dessin, x, y), "side": (dessin, x, y)}
 ART = {
     "party": {"front": (PARTY, 8, -2), "side": (PARTY, 18, -1)},
@@ -206,6 +248,11 @@ ART = {
     "ribbon": {"front": (RIBBON, 0, 0), "side": (RIBBON, 15, 2)},
     "monocle": {"front": (MONOCLE, 16, 6), "side": (MONOCLE_SIDE, 23, 8)},
     "tie": {"front": (TIE, 10, 14), "side": (TIE_SIDE, 21, 14)},
+    "elf": {"front": (ELF, 6, -2), "side": (ELF, 16, -1)},
+    "antlers": {"front": (ANTLERS, 2, -1), "side": (ANTLER_SIDE, 18, 0)},
+    "rudolph": {"front": (RUDOLPH, 10, 9), "side": (RUDOLPH_SIDE, 28, 10)},
+    "xmas_scarf": {"front": (XMAS_SCARF, 2, 12), "side": (XMAS_SCARF_SIDE, 17, 12)},
+    "garland": {"front": (GARLAND, 3, 12), "side": (GARLAND_SIDE, 19, 13)},
     "round": {"front": (GLASSES_FRAME, 4, 6), "side": (GLASSES_SIDE["round"], 19, 8)},
     "sun": {"front": (SUNGLASSES, 4, 6), "side": (GLASSES_SIDE["sun"], 19, 8)},
     "heart": {"front": (HEART_GLASSES, 3, 6), "side": (GLASSES_SIDE["heart"], 19, 8)},
@@ -214,8 +261,18 @@ ART = {
     "bell": {"front": (BELL, 4, 12), "side": (BELL_SIDE, 18, 12)},
 }
 
-# pulls : couleur des lignes, en alternance (motif rayé) ; le contour (K) reste
-SWEATERS = {"stripes": ("R", "W"), "blue": ("B", "B", "b"), "pink": ("Y", "y")}
+# pulls : couleur de chaque ligne, en alternance (motif rayé) ; le contour (K) reste.
+# Une « couleur » de plusieurs lettres alterne le long de la ligne (motif) ; un dict donne
+# un motif par vue (de face, couché, de profil) quand les lignes doivent tomber juste (ceinture).
+SWEATERS = {
+    "stripes": ("R", "W"), "blue": ("B", "B", "b"), "pink": ("Y", "y"),
+    "xmas_sweater": {"front": ("V", "V", "RW", "V", "V", "WR", "V"), "loaf": ("V", "RW", "V", "V"),
+                     "side": ("V", "RW", "V", "WR", "V")},
+    "santa_suit": {"front": ("W", "R", "R", "k", "R", "R", "W"), "loaf": ("R", "k", "R", "W"),
+                   "side": ("W", "R", "k", "R", "W")},
+}
+# boucle dorée de la ceinture du père Noël : (dessin, x, y) par vue
+BUCKLE = {"front": (["KGGK"], 10, 17), "loaf": (["KGGK"], 10, 19), "side": (["GG"], 19, 16)}
 FUR = set("ODLW")
 # zone du corps recolorée : (lignes, colonnes) selon la pose
 BODY_ZONE = {"front": (range(14, 21), range(0, 24)), "loaf": (range(18, 22), range(0, 24)),
@@ -234,12 +291,13 @@ def _recolor(rows, zone, colors, shift=0, mirror=False):
         for x in cols:
             x = width - 1 - x if mirror else x
             if out[y][x] in FUR:
-                out[y][x] = color
+                out[y][x] = color[x % len(color)]
     return ["".join(r) for r in out]
 
 
-def _layers(pose, outfit, width):
-    """Dessins à poser (hors pull) : [(dessin, x, y)] dans les coordonnées du sprite."""
+def _layers(pose, outfit, width, frame=0):
+    """Dessins à poser (hors pull) : [(dessin, x, y)] dans les coordonnées du sprite.
+    frame : la guirlande change de couleurs une image sur deux (elle clignote)."""
     side = isinstance(pose, tuple)
     facing = pose[1] if side else "right"
     dy = 5 if pose == "loaf" else 0                       # couché : la tête est 5 lignes plus bas
@@ -247,6 +305,8 @@ def _layers(pose, outfit, width):
     for slot in SLOT_ORDER[1:]:
         if slot in outfit:
             art, x, y = ART[outfit[slot]]["side" if side else "front"]
+            if outfit[slot] == "garland" and frame % 2:
+                art = ["".join(BLINK.get(ch, ch) for ch in row) for row in art]
             if side and facing == "left":
                 art, x = flip(art), width - x - len(art[0])
             layers.append((art, x, y + dy))
@@ -266,7 +326,7 @@ def hat_top(pose, outfit):
     return ART[item]["side" if isinstance(pose, tuple) else "front"][2] + (5 if pose == "loaf" else 0)
 
 
-def dress(rows, pose, outfit, stretch=0):
+def dress(rows, pose, outfit, stretch=0, frame=0):
     """Habille un sprite du chat. pose : "front", "loaf" (couché) ou ("side", facing).
     stretch : lignes ajoutées au buste (étirement). Renvoie le sprite, plus haut s'il y a un
     chapeau (de headroom(pose, outfit) lignes)."""
@@ -279,8 +339,17 @@ def dress(rows, pose, outfit, stretch=0):
         zone = BODY_ZONE["side" if side else pose]
         if pose == "front" and stretch:        # le pull s'allonge avec le buste
             zone = (range(14, 21 + stretch), zone[1])
-        rows = _recolor(rows, zone, SWEATERS[outfit["body"]], mirror=side and pose[1] == "left")
-    layers = _layers(pose, outfit, width)
+        view = "side" if side else pose
+        colors = SWEATERS[outfit["body"]]
+        if isinstance(colors, dict):
+            colors = colors[view]
+        rows = _recolor(rows, zone, colors, mirror=side and pose[1] == "left")
+        if outfit["body"] == "santa_suit":       # boucle de ceinture
+            art, x, y = BUCKLE[view]
+            if side and pose[1] == "left":
+                x = width - x - len(art[0])
+            rows = overlay(rows, art, x, y + (stretch if view == "front" else 0))
+    layers = _layers(pose, outfit, width, frame)
     top = headroom(pose, outfit, width)
     canvas = pad(rows, width, len(rows) + top, 0, top)
     for art, x, y in layers:

@@ -20,7 +20,9 @@
 Minou se promène au-dessus de la barre des tâches (Windows) ou du Dock (macOS). On le caresse, on le
 nourrit, il parle, chasse les mouches, fait sa toilette, s'étire, éternue, court après sa queue, louche
 sur une coccinelle et pique des crises de folie. On l'habille comme on veut : chapeau, lunettes,
-nœud papillon ou écharpe, pull. Avec le serveur optionnel, on peut aussi lui envoyer des messages et
+nœud papillon ou écharpe, pull. En décembre, un mode Noël le met en fête : tenue de père Noël, de
+renne ou de lutin, averses de neige, traîneau du père Noël qui lui lâche des cadeaux, compte à
+rebours, menu et bulle décorés. Avec le serveur optionnel, on peut aussi lui envoyer des messages et
 des bêtises à distance depuis une page web.
 
 ## Fonctionnalités
@@ -142,6 +144,7 @@ tamagochat/
 ├── hunt.py, fly.py      chasse aux mouches
 ├── reactions.py         toilette, étirement, atchoum, course après sa queue, coccinelle
 ├── accessories.py       garde-robe : chapeaux, lunettes, cou, pulls (dessinés pour chaque pose)
+├── christmas.py         mode Noël : tenues, averses de neige, traîneau, cadeaux, phrases, menu et bulle
 ├── render.py            dessin en pixel art (sprites.py)
 ├── bubble.py            bulle de dialogue
 ├── menu.py              contenu du menu du clic droit

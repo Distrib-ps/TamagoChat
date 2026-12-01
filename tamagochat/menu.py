@@ -1,6 +1,7 @@
 """Contenu du menu du clic droit et options (le dessin est dans popup_menu.py)."""
 from . import desktop
 from .popup_menu import SEPARATOR, Item, PopupMenu
+from .christmas import LOOKS
 from .reactions import REACTION_LABELS
 from .config import APP_VERSION, CHATTER_PRESETS, CRAZY_PRESETS, FLY_PRESETS, SERVER_URL, SIZES
 
@@ -40,6 +41,7 @@ class MenuMixin:
             Item("Le calmer !" if self.state == "crazy" else "Crise de folie !", self.act_crazy,
                  icon="crazy"),
             Item("Lâcher des mouches", lambda: self.spawn_flies(manual=True), icon="flies"),
+            *(self.christmas_items() if self.christmas() else []),
             Item("Réactions", icon="star", items=[
                 Item(label, lambda k=kind: self.start_reaction(k))
                 for kind, label in REACTION_LABELS.items()]),
@@ -54,6 +56,16 @@ class MenuMixin:
         items += [Item("Options", icon="options", items=self.option_items()), SEPARATOR,
                   Item("Quitter", self.quit, icon="quit")]
         return items
+
+    def christmas_items(self):
+        look = self.data.get("christmas_look", "daily")
+        looks = [Item("Une différente chaque jour", lambda: self.set_christmas_look("daily"),
+                      radio=look not in LOOKS), SEPARATOR]
+        looks += [Item(label, lambda k=key: self.set_christmas_look(k), radio=look == key)
+                  for key, (label, _) in LOOKS.items()]
+        return [Item("Appeler le père Noël", self.start_sleigh, icon="gift"),
+                Item("Ouvrir un cadeau", self.start_gift, icon="star"),
+                Item("Tenue de Noël", icon="tree", items=looks)]
 
     def option_items(self):
         d = self.data
@@ -77,6 +89,7 @@ class MenuMixin:
             Item("Fréquence des phrases spontanées", items=chatter),
             Item("Mode FOU", items=crazy),
             Item("Mouches", items=flies),
+            Item("Mode Noël", lambda: self.set_christmas(not self.christmas()), check=self.christmas()),
             SEPARATOR,
         ]
         if SERVER_URL:            # options inutiles sans serveur (voir local_config.example.py)

@@ -125,13 +125,14 @@ class RenderMixin:
     def dressed(self, key, build, lift):
         """Le même sprite avec la tenue du chat (chapeau, lunettes...), un peu plus haut s'il
         porte un chapeau."""
-        outfit = accessories.clean(self.data.get("accessories"))
+        outfit = self.christmas_outfit(self.data.get("accessories"))
         if not outfit:
             return key, build, lift
         pose, stretch = self.outfit_pose(key)
         look = tuple(sorted(outfit.items()))
-        return (("dressed", key, look),
-                lambda: accessories.dress(build(), pose, outfit, stretch),
+        frame = (self.t // 10) % 2 if "garland" in outfit.values() else 0     # la guirlande clignote
+        return (("dressed", key, look, frame),
+                lambda: accessories.dress(build(), pose, outfit, stretch, frame),
                 lift + accessories.headroom(pose, outfit))
 
     def compose(self):
@@ -145,20 +146,27 @@ class RenderMixin:
             full = self.st_t < self.st_len * 0.7
             self.blit(("water", full), lambda: sp.BOWL_WATER if full else sp.BOWL_FOOD_EMPTY,
                       SIDE - 13, CH - 6)
-        reaction = self.reaction_sprite()
+        reaction = self.gift_sprite() or self.reaction_sprite()
         if reaction:                     # toilette, étirement... (le sprite peut être plus haut)
             key, build, lift = reaction
         else:
             (key, build), lift = self.cat_sprite(), 0
         key, build, lift = self.dressed(key, build, lift)
+        art = {"heart": sp.HEART, "zzz": sp.ZZZ, "sparkle": sp.SPARKLE, "dust": sp.DUST,
+               "snow": sp.FLAKE, "snow_big": sp.FLAKE_BIG}
+        snow = [p for p in self.particles if p["kind"] in ("snow", "snow_big")]
+        for p in snow:                   # la neige tombe derrière le chat : elle ne le cache jamais
+            rows = art[p["kind"]]
+            self.blit((p["kind"],), lambda rows=rows: rows, p["x"], p["y"])
         self.blit(key, build, SIDE, TOP - lift)
-        for key, build, ux, uy in self.reaction_extras():
+        for key, build, ux, uy in self.reaction_extras() + self.christmas_extras():
             self.blit(key, build, ux, uy)
         if st == "play" and self.yarn:
             ux = (self.yarn["x"] - self.x) / self.S - 4
             uy = CH - 7 - self.yarn["h"] / self.S
             self.blit(("yarn",), lambda: sp.YARN, ux, uy)
-        art = {"heart": sp.HEART, "zzz": sp.ZZZ, "sparkle": sp.SPARKLE, "dust": sp.DUST}
         for p in self.particles:
+            if p["kind"] in ("snow", "snow_big"):
+                continue
             rows = art[p["kind"]]
             self.blit((p["kind"],), lambda rows=rows: rows, p["x"], p["y"])

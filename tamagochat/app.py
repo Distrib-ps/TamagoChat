@@ -9,9 +9,11 @@ import time
 import tkinter as tk
 
 from . import accessories, desktop
+from . import theme
 from .actions import ActionsMixin
 from .behavior import BehaviorMixin
 from .bubble import Bubble
+from .christmas import ChristmasMixin
 from .config import CH, CW, DATA_DIR, FLY_POOL, FPS, SAVE_FILE, SIDE, SIZES, TICK_MS, TOP
 from .dialogs import DialogsMixin
 from .fly import Fly
@@ -23,8 +25,8 @@ from .render import RenderMixin
 from .storage import load_save, log_error
 
 
-class App(BehaviorMixin, ActionsMixin, HuntMixin, ReactionsMixin, RemoteMixin, RenderMixin,
-          MenuMixin, DialogsMixin):
+class App(BehaviorMixin, ActionsMixin, HuntMixin, ReactionsMixin, ChristmasMixin, RemoteMixin,
+          RenderMixin, MenuMixin, DialogsMixin):
     def __init__(self):
         self.data = load_save()
         self.stats = self.data["stats"]
@@ -41,6 +43,11 @@ class App(BehaviorMixin, ActionsMixin, HuntMixin, ReactionsMixin, RemoteMixin, R
         self.runs = {}                       # segments de pixels par sprite (voir render.py)
         self.chase_spin = 0                  # durée de la course après sa queue (reactions.py)
         self.ladybug = None                  # coccinelle sur laquelle il louche (reactions.py)
+        self.gift, self.gift_next = None, 0.0   # cadeau du mode Noël (christmas.py)
+        self.sleigh = None                   # traîneau du père Noël (créé au premier passage)
+        self.snow_until, self.snow_licked = 0.0, False
+        self.snow_next = time.time() + random.uniform(60, 180)   # première averse
+        theme.set_festive(self.data.get("christmas"))
         self.menu, self.menu_open = None, False
         self.scene, self.last_scene = [], None
 
@@ -92,6 +99,8 @@ class App(BehaviorMixin, ActionsMixin, HuntMixin, ReactionsMixin, RemoteMixin, R
         r.deiconify()
         r.lift()
         self.bubble = Bubble(self)
+        if self.christmas():
+            self.schedule_gift(soon=True)
         self.hunt = None
         self.flies_announced = False
         self.flies = [Fly(self) for _ in range(FLY_POOL)]
@@ -204,6 +213,8 @@ class App(BehaviorMixin, ActionsMixin, HuntMixin, ReactionsMixin, RemoteMixin, R
         wins += [f.win for f in self.flies if f.state != "dead"]
         if self.bubble.visible:
             wins.append(self.bubble.win)
+        if self.sleigh and self.sleigh.active:
+            wins.append(self.sleigh.win)
         for w in (self.stats_win, self.phrases_win, self.reply_win, self.wardrobe_win):
             if w is not None and w.winfo_exists():
                 wins.append(w)
@@ -220,7 +231,7 @@ class App(BehaviorMixin, ActionsMixin, HuntMixin, ReactionsMixin, RemoteMixin, R
                 row -= self.stretch_pose()[0]
         pose = ("loaf" if self.state == "sleep" else
                 ("side", self.facing) if self.uses_walk_sprite() else "front")
-        hat = accessories.hat_top(pose, self.data.get("accessories"))
+        hat = accessories.hat_top(pose, self.christmas_outfit(self.data.get("accessories")))
         if hat is not None:                  # la bulle passe au-dessus du chapeau
             if self.state == "stretch":
                 hat -= self.stretch_pose()[0]
@@ -270,6 +281,7 @@ class App(BehaviorMixin, ActionsMixin, HuntMixin, ReactionsMixin, RemoteMixin, R
         if handler:
             handler()
 
+        self.christmas_tick()
         for p in self.particles:
             p["x"] += p["vx"]
             p["y"] += p["vy"]

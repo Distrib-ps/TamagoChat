@@ -118,7 +118,8 @@ class _Level:
         text_w = max((m.font.measure(i.label) for i in self.items if i), default=0)
         arrow = 2 * self.gap if has_sub else 0
         self.w = max(self.text_x + text_w + arrow + self.gap + self.pad, px(th.MIN_WIDTH))
-        self.rows, y = [], self.pad
+        self.garland = px(12) if th.festive else 0    # mode Noël : guirlande en haut du menu
+        self.rows, y = [], self.pad + self.garland
         for item in self.items:
             h = px(th.ROW_HEIGHT) if item else px(th.SEPARATOR_HEIGHT)
             self.rows.append((y, y + h, item))
@@ -144,6 +145,8 @@ class _Level:
         round_rect(c, 1 + s, 1 + s, w - 1 + s, h - 1 + s, r, fill=th.SHADOW, outline="")
         self.body = round_rect(c, 1, 1, w - 1, h - 1, r, fill=th.PAPER, outline=th.INK,
                                width=px(th.BORDER))
+        if self.garland:
+            self.draw_garland()
         for top, bottom, item in self.rows:
             mid = (top + bottom) // 2
             if item is None:
@@ -157,6 +160,26 @@ class _Level:
                 ax, d = w - self.pad - self.gap, px(4)
                 c.create_line(ax - d, mid - d, ax, mid, ax - d, mid + d, fill=th.INK,
                               width=px(2), capstyle="round", joinstyle="round")
+
+    def draw_garland(self):
+        """Fil qui ondule sous le bord du haut, avec des ampoules de couleur."""
+        c, px = self.c, self.menu.px
+        left, right = px(th.RADIUS), self.w - px(th.RADIUS)
+        step, sag = px(18), px(4)
+        points = []
+        x = left
+        while x <= right:
+            k = ((x - left) % step) / step
+            points += [x, px(5) + sag * 4 * k * (1 - k)]
+            x += px(3)
+        if len(points) >= 4:
+            c.create_line(*points, fill=th.INK, width=px(1), smooth=True)
+        r = px(3)
+        for i, x in enumerate(range(left + step // 2, right, step)):
+            y = px(5) + sag
+            c.create_rectangle(x - px(1), y - px(2), x + px(1), y, fill=th.INK, outline="")
+            c.create_oval(x - r, y, x + r, y + 2 * r, fill=th.GARLAND[i % len(th.GARLAND)],
+                          outline=th.INK, width=px(1))
 
     def draw_mark(self, item, cx, cy):
         c, px = self.c, self.menu.px
