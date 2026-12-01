@@ -1,3 +1,9 @@
+## [1.6.1](https://github.com/Distrib-ps/TamagoChat/compare/v1.6.0...v1.6.1) (2026-12-01)
+
+### Bug Fixes
+
+* l'app Mac se connecte de nouveau au serveur (certificats HTTPS) ([#14](https://github.com/Distrib-ps/TamagoChat/issues/14)) ([af690d2](https://github.com/Distrib-ps/TamagoChat/commit/af690d2365797b499ea4dc798c8714c647c1427c))
+
 ## [1.6.0](https://github.com/Distrib-ps/TamagoChat/compare/v1.5.0...v1.6.0) (2026-11-30)
 
 ### Features
