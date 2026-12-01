@@ -107,6 +107,10 @@ def mouse_buttons_down():
     return any(user32.GetAsyncKeyState(vk) & 0x8000 for vk in (0x01, 0x02, 0x04))
 
 
+def ssl_context():
+    return None                    # Python charge lui-même les certificats de Windows
+
+
 def set_dpi_aware():
     try:
         ctypes.windll.shcore.SetProcessDpiAwareness(1)

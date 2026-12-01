@@ -126,6 +126,14 @@ class TestWardrobe(unittest.TestCase):
                 self.assertIn(f'["{item}", "{text}"]', web)
 
 
+@unittest.skipUnless(sys.platform == "darwin", "macOS seulement")
+class TestMacHttps(unittest.TestCase):
+    def test_root_certificates_loaded(self):
+        # le Python de l'app compilée n'a aucun certificat : sans ceux du système, pas de serveur
+        from tamagochat.desktop import macos
+        self.assertGreater(macos.ssl_context().cert_store_stats()["x509_ca"], 50)
+
+
 class TestPhrases(unittest.TestCase):
     def test_every_category_has_phrases(self):
         self.assertEqual({k for k, _ in PHRASE_CATEGORIES}, set(PHRASES))
