@@ -1,3 +1,13 @@
+## [1.7.0](https://github.com/Distrib-ps/TamagoChat/compare/v1.6.1...v1.7.0) (2026-12-01)
+
+### Features
+
+* mode Noël ([#15](https://github.com/Distrib-ps/TamagoChat/issues/15)) ([d063d31](https://github.com/Distrib-ps/TamagoChat/commit/d063d3180a65b1e35f37ef350508d1ca55173dd7))
+
+### Bug Fixes
+
+* les tests passent de nouveau sous Linux (mode Noël) ([#16](https://github.com/Distrib-ps/TamagoChat/issues/16)) ([cc3335d](https://github.com/Distrib-ps/TamagoChat/commit/cc3335d2469d7b38d66cd7dbd8597e70099e6f59))
+
 ## [1.6.1](https://github.com/Distrib-ps/TamagoChat/compare/v1.6.0...v1.6.1) (2026-12-01)
 
 ### Bug Fixes
