@@ -42,7 +42,7 @@ class Remote(threading.Thread):
         data = json.dumps(body).encode() if body is not None else None
         req = urllib.request.Request(SERVER_URL + path, data=data, headers={
             "Content-Type": "application/json", "User-Agent": f"TamagoChat/{APP_VERSION}"})
-        return urllib.request.urlopen(req, timeout=timeout)
+        return urllib.request.urlopen(req, timeout=timeout, context=desktop.ssl_context())
 
     def post(self, path, body, timeout=20):
         with self.request(path, body, timeout) as r:
@@ -88,6 +88,8 @@ class Remote(threading.Thread):
                 if not snap["accept"]:
                     self.pause(1800)          # seulement les mises à jour : on vérifie de temps en temps
             except Exception:
+                if delay == 5:                # première erreur d'une série : gardée dans le journal
+                    log_error()
                 self.pause(delay)             # serveur injoignable : on réessaie de plus en plus tard
                 delay = min(delay * 2, 300)
 

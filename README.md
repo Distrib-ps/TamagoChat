@@ -74,9 +74,18 @@ Téléchargez la dernière version sur la page [Releases](https://github.com/Dis
 | Système | Fichier | Installation |
 |---|---|---|
 | Windows | `TamagoChat-x.y.z.exe` | Lancer le fichier, rien à installer |
-| macOS | `TamagoChat-x.y.z-mac.zip` | Décompresser, glisser `TamagoChat` dans **Applications**, puis la première fois : clic droit › **Ouvrir** |
+| macOS | `TamagoChat-x.y.z-mac.zip` | Décompresser, glisser `TamagoChat` dans **Applications**, puis voir ci-dessous |
 
 Le chat se met ensuite à jour tout seul.
+
+**Première ouverture sur Mac.** L'app n'est pas signée par Apple, donc macOS la bloque une première
+fois : cliquez sur **OK**, ouvrez **Réglages Système › Confidentialité et sécurité**, cliquez sur
+**Ouvrir quand même** en bas de la page, puis relancez l'app. Ou, dans un terminal :
+`xattr -dr com.apple.quarantine /Applications/TamagoChat.app`.
+
+> Les versions Mac antérieures à la 1.6.1 n'arrivent pas à joindre le serveur (certificat HTTPS
+> refusé) : elles ne reçoivent ni messages ni mises à jour. Installez une fois la dernière version à
+> la main, les suivantes arriveront ensuite toutes seules.
 
 ## Utilisation
 

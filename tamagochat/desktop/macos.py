@@ -10,6 +10,7 @@ import os
 import platform
 import plistlib
 import shutil
+import ssl
 import subprocess
 import sys
 import time
@@ -67,6 +68,26 @@ def mouse_buttons_down():
         return bool(o["send_ulong"](o["cls"]("NSEvent"), o["sel"]("pressedMouseButtons")))
     except Exception:
         return False
+
+
+_ssl = {}
+
+
+def ssl_context():
+    """Contexte HTTPS avec les certificats racine de macOS.
+
+    Le Python de python.org (celui de l'app compilée) n'en fournit aucun : sans eux, toute
+    connexion au serveur échoue (CERTIFICATE_VERIFY_FAILED).
+    """
+    if "ctx" not in _ssl:
+        ctx = ssl.create_default_context()
+        if not ctx.cert_store_stats()["x509_ca"]:
+            pem = subprocess.run(["/usr/bin/security", "find-certificate", "-a", "-p",
+                                  "/System/Library/Keychains/SystemRootCertificates.keychain"],
+                                 capture_output=True, text=True, timeout=15).stdout
+            ctx.load_verify_locations(cadata=pem)
+        _ssl["ctx"] = ctx
+    return _ssl["ctx"]
 
 
 def set_dpi_aware():
