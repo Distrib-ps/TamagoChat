@@ -6,7 +6,7 @@ import random
 import time
 import tkinter as tk
 
-from . import accessories, desktop
+from . import accessories
 from . import sprites as sp
 from . import theme as th
 from .config import CAT_W, CH, CW, FPS, SIDE, TOP
@@ -34,6 +34,7 @@ class Sleigh:
     """Le traîneau du père Noël, dans sa propre fenêtre transparente, qui traverse l'écran."""
 
     def __init__(self, app):
+        from . import desktop             # ici seulement : les tests importent ce module hors Windows/Mac
         self.app = app
         w = self.win = tk.Toplevel(app.root)
         w.overrideredirect(True)
