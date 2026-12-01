@@ -23,10 +23,10 @@ def pixel_runs(rows):
     return runs
 
 
-def draw_runs(canvas, runs, s, px, py):
+def draw_runs(canvas, runs, s, px, py, tags=()):
     for x0, y, x1, color in runs:
         canvas.create_rectangle(px + x0 * s, py + y * s, px + x1 * s, py + (y + 1) * s,
-                                fill=color, outline="", width=0)
+                                fill=color, outline="", width=0, tags=tags)
 
 
 class RenderMixin:
