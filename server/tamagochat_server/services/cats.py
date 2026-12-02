@@ -68,12 +68,17 @@ class Cats:
                                      (r["id"],)).fetchone()[0]
             waiting = self.db.execute("SELECT COUNT(*) FROM messages WHERE cat_id=? AND delivered "
                                       "IS NULL", (r["id"],)).fetchone()[0]
+            # dernière réponse reçue, lue ou non : la page s'en sert pour prévenir (son, notification)
+            last = self.db.execute("SELECT id, text, created FROM replies WHERE cat_id=? "
+                                   "ORDER BY id DESC LIMIT 1", (r["id"],)).fetchone()
             cats.append({"id": r["id"], "name": r["name"] or "?", "version": r["version"],
                          "stats": json.loads(r["stats"] or "{}"), "state": r["state"],
                          "accept": bool(r["accept"]), "last_seen": r["last_seen"],
                          "first_seen": r["first_seen"],
                          "online": t - (r["last_seen"] or 0) < ONLINE_AFTER,
                          "unread": unread, "waiting": waiting,
+                         "last_reply": ({"id": last["id"], "text": last["text"][:200],
+                                         "created": last["created"]} if last else None),
                          "settings": json.loads(r["settings"]) if r["settings"] else None,
                          "allow_settings": (None if r["allow_settings"] is None
                                             else bool(r["allow_settings"])),

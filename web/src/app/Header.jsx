@@ -1,7 +1,7 @@
 import { Button, IconButton, LinkButton } from "../components/ui.jsx";
 import { CAT_IMAGE } from "../lib/assets.js";
 
-export function Header({ data, onDeploy, onLogout }) {
+export function Header({ data, notify, onToggleNotify, onDeploy, onLogout }) {
   const online = data.cats.filter((c) => c.online).length;
   let release = data.release ? `Version ${data.release.version}` : "Mises à jour";
   if (data.release_mac && data.release_mac.version !== data.release?.version) {
@@ -17,6 +17,9 @@ export function Header({ data, onDeploy, onLogout }) {
         {online} {online > 1 ? "chats en ligne" : "chat en ligne"} sur {data.cats.length}
       </span>
       <span class="ml-auto flex items-center gap-3 md:gap-4">
+        <IconButton icon={notify ? "bell" : "bell_off"} onClick={onToggleNotify}
+                    label={notify ? "Son et notifications activés : cliquer pour les couper"
+                                  : "Son et notifications coupés : cliquer pour les activer"} />
         <Button size="sm" icon="jump" title="Mises à jour" aria-label="Mises à jour" onClick={onDeploy}>
           <span class="hidden sm:inline">{release}</span>
         </Button>
