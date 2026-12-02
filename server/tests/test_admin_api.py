@@ -30,6 +30,21 @@ class AdminApiTest(ServerTestCase):
         await self.admin("/admin/api/forget", {"cat": cat["cat_id"]})
         self.assertEqual((await self.admin("/admin/api/state"))["cats"], [])
 
+    async def test_last_reply_stays_after_reading(self):
+        cat = self.new_cat()
+        await self.sync(cat)
+        await self.login()
+        self.assertIsNone((await self.admin("/admin/api/state"))["cats"][0]["last_reply"])
+        for text in ("Coucou", "Ça va ?"):
+            r = await self.client.post("/api/reply", json=dict(cat, text=text))
+            self.assertEqual(r.status, 200)
+        first = (await self.admin("/admin/api/state"))["cats"][0]
+        self.assertEqual((first["unread"], first["last_reply"]["text"]), (2, "Ça va ?"))
+        await self.admin("/admin/api/feed?cat=" + cat["cat_id"])          # conversation lue
+        after = (await self.admin("/admin/api/state"))["cats"][0]
+        self.assertEqual(after["unread"], 0)
+        self.assertEqual(after["last_reply"], first["last_reply"])       # toujours là pour prévenir
+
     async def test_admin_requires_login(self):
         for path in ("/admin/api/state", "/admin/api/feed", "/admin/api/deploy"):
             await self.admin(path, status=401)
