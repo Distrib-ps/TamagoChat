@@ -66,7 +66,8 @@ class ActionsMixin:
             return
         self.set_state("drink", 70)
 
-    def act_play(self):
+    def act_play(self, festive=False):
+        """festive : la grosse pelote de Noël (cadeau du père Noël), et une partie plus longue."""
         if self.busy():
             return
         if self.stats["energie"] < 20:
@@ -75,8 +76,9 @@ class ActionsMixin:
         cx = self.x + (SIDE + 12) * self.S
         side = random.choice((-1, 1))
         self.yarn = {"x": cx + side * 14 * self.S, "vx": side * 2.0 * self.S,
-                     "h": 6 * self.S, "vh": 0.0, "chasing": False, "pounce": 0}
-        self.set_state("play", 220)
+                     "h": 6 * self.S, "vh": 0.0, "chasing": False, "pounce": 0,
+                     "xmas": bool(festive)}
+        self.set_state("play", 320 if festive else 220)
         self.say("play")
 
     def act_sleep(self):

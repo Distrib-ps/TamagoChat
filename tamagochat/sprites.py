@@ -477,6 +477,31 @@ YARN = [
     "..KKKKYY",
 ]
 
+
+def make_xmas_yarn(size=12):
+    """Pelote de Noël (cadeau du père Noël) : plus grosse, rayée comme un sucre d'orge, avec un
+    reflet doré et un brin qui dépasse."""
+    c = (size - 1) / 2
+    inside = [[(x - c) ** 2 + (y - c) ** 2 <= (c + 0.4) ** 2 for x in range(size)]
+              for y in range(size)]
+    rows = []
+    for y in range(size):
+        row = ""
+        for x in range(size):
+            if not inside[y][x]:
+                row += "."
+            elif any(not (0 <= x + dx < size and 0 <= y + dy < size and inside[y + dy][x + dx])
+                     for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))):
+                row += "K"                                    # contour
+            else:
+                row += "R" if ((x - y) // 2) % 2 else "W"     # rayures en diagonale
+        rows.append(row)
+    rows = points(rows, [(3, 3, "G"), (4, 3, "G"), (3, 4, "G")])   # reflet doré
+    return rows + ["." * (size - 4) + "KRRK"]                       # le brin qui dépasse
+
+
+YARN_XMAS = make_xmas_yarn()
+
 def add_outline(rows, ch, around="kf"):
     """Entoure (1 px) les pixels de `around` avec `ch`, en agrandissant le sprite."""
     w, h = len(rows[0]) + 2, len(rows) + 2
