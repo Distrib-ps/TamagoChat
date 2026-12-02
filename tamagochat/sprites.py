@@ -478,9 +478,9 @@ YARN = [
 ]
 
 
-def make_xmas_yarn(size=12):
-    """Pelote de Noël (cadeau du père Noël) : plus grosse, rayée comme un sucre d'orge, avec un
-    reflet doré et un brin qui dépasse."""
+def make_xmas_yarn(size=12, colors=("R", "W"), glint="G"):
+    """Pelote de Noël (cadeau du père Noël) : rayée en diagonale de deux couleurs, avec un
+    reflet et un brin qui dépasse."""
     c = (size - 1) / 2
     inside = [[(x - c) ** 2 + (y - c) ** 2 <= (c + 0.4) ** 2 for x in range(size)]
               for y in range(size)]
@@ -494,13 +494,24 @@ def make_xmas_yarn(size=12):
                      for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1))):
                 row += "K"                                    # contour
             else:
-                row += "R" if ((x - y) // 2) % 2 else "W"     # rayures en diagonale
+                row += colors[((x - y) // 2) % 2]             # rayures en diagonale
         rows.append(row)
-    rows = points(rows, [(3, 3, "G"), (4, 3, "G"), (3, 4, "G")])   # reflet doré
-    return rows + ["." * (size - 4) + "KRRK"]                       # le brin qui dépasse
+    g = max(2, size // 4)
+    rows = points(rows, [(g, g, glint), (g + 1, g, glint), (g, g + 1, glint)])   # reflet
+    return rows + ["." * (size - 4) + "K" + colors[0] * 2 + "K"]            # le brin qui dépasse
 
 
-YARN_XMAS = make_xmas_yarn()
+# pelotes du père Noël : nom -> (libellé, dessin) ; petites, moyennes et grandes
+XMAS_YARNS = {
+    "gold": ("dorée", make_xmas_yarn(8, ("G", "c"), "S")),
+    "violet": ("violette", make_xmas_yarn(9, ("M", "m"), "S")),
+    "fir": ("sapin", make_xmas_yarn(10, ("V", "v"), "G")),
+    "candy": ("sucre d'orge", make_xmas_yarn(12, ("R", "W"), "G")),
+    "frost": ("flocon", make_xmas_yarn(14, ("b", "S"), "B")),
+    "elf": ("lutin", make_xmas_yarn(16, ("R", "V"), "G")),
+    "candyfloss": ("barbe à papa", make_xmas_yarn(16, ("Y", "y"), "S")),
+}
+YARN_XMAS = XMAS_YARNS["candy"][1]
 
 def add_outline(rows, ch, around="kf"):
     """Entoure (1 px) les pixels de `around` avec `ch`, en agrandissant le sprite."""

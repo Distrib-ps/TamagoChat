@@ -162,8 +162,8 @@ class RenderMixin:
         for key, build, ux, uy in self.reaction_extras() + self.christmas_extras():
             self.blit(key, build, ux, uy)
         if st == "play" and self.yarn:
-            xmas = self.yarn.get("xmas", False)          # grosse pelote de Noël du père Noël
-            rows = sp.YARN_XMAS if xmas else sp.YARN
+            xmas = self.yarn.get("xmas")                 # pelote de Noël du père Noël (toutes tailles)
+            rows = sp.XMAS_YARNS[xmas][1] if xmas else sp.YARN
             ux = (self.yarn["x"] - self.x) / self.S - len(rows[0]) / 2
             uy = CH - len(rows) - self.yarn["h"] / self.S
             self.blit(("yarn", xmas), lambda: rows, ux, uy)

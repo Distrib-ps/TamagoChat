@@ -138,7 +138,7 @@ class TestChristmas(unittest.TestCase):
     def test_sprites_and_theme(self):
         for rows in (sprites.FLAKE, sprites.FLAKE_BIG, sprites.GIFT_LID, sprites.GIFT_BOX,
                      sprites.GIFT_OPEN, sprites.HOLLY, sprites.make_sleigh(0), sprites.make_sleigh(1, "left"),
-                     sprites.YARN_XMAS):
+                     *(rows for _, rows in sprites.XMAS_YARNS.values())):
             self.assertEqual(len({len(r) for r in rows}), 1)
             self.assertTrue(set("".join(rows)) <= set(sprites.PALETTE) | {"."})
         self.assertEqual(len(sprites.GIFT_LID[0]), len(sprites.GIFT_BOX[0]))

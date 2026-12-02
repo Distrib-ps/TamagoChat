@@ -228,7 +228,8 @@ class BehaviorMixin:
         y = self.yarn
         S = self.S
         area = self.area()
-        half = len((sp.YARN_XMAS if y.get("xmas") else sp.YARN)[0]) / 2    # demi-largeur
+        rows = sp.XMAS_YARNS[y["xmas"]][1] if y.get("xmas") else sp.YARN
+        half = len(rows[0]) / 2                                       # demi-largeur de la pelote
         # physique de la pelote
         y["x"] += y["vx"]
         y["vx"] *= 0.95

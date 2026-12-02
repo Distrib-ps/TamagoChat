@@ -44,6 +44,7 @@ class App(BehaviorMixin, ActionsMixin, HuntMixin, ReactionsMixin, ChristmasMixin
         self.chase_spin = 0                  # durée de la course après sa queue (reactions.py)
         self.ladybug = None                  # coccinelle sur laquelle il louche (reactions.py)
         self.gift, self.gift_next = None, 0.0   # cadeau du mode Noël (christmas.py)
+        self.gift_yarn = "candy"             # pelote de Noël du prochain cadeau
         self.sleigh = None                   # traîneau du père Noël (créé au premier passage)
         self.snow_until, self.snow_licked = 0.0, False
         self.snow_next = time.time() + random.uniform(60, 180)   # première averse
