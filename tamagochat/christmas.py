@@ -244,7 +244,9 @@ class ChristmasMixin:
         self.take_over()
         if not from_sleigh:
             self.schedule_gift()
-        self.gift = random.choice(("treat", "yarn", "love", "snow", "flies"))
+        surprises = {"yarn": 40, "treat": 15, "love": 20, "snow": 15, "flies": 10}   # sur 100
+        self.gift = random.choices(list(surprises), weights=list(surprises.values()))[0]
+        self.gift_yarn = random.choice(list(sp.XMAS_YARNS))       # quelle pelote, si c'en est une
         self.set_state("gift", GIFT_END)
         self.say("gift", chance=0.8)
 
@@ -261,7 +263,7 @@ class ChristmasMixin:
             self.set_state("idle")
             self.next_decision = random.randint(3 * FPS, 6 * FPS)
             if surprise == "yarn":
-                self.act_play()
+                self.act_play(festive=self.gift_yarn)
             elif surprise == "flies":
                 self.spawn_flies(manual=True, count=2)
 
@@ -273,7 +275,12 @@ class ChristmasMixin:
             self.say_text("Des croquettes de Noël ! Miam !", priority=True)
         elif surprise == "yarn":
             self.change("bonheur", 5)
-            self.say_text("Une pelote toute neuve !", priority=True)
+            label, rows = sp.XMAS_YARNS[self.gift_yarn]
+            size = len(rows[0])
+            text = (f"Une mini pelote {label} !" if size <= 9 else
+                    f"Une pelote {label} ! À moi !" if size <= 12 else
+                    f"Une pelote {label} GÉANTE !! À moi !")
+            self.say_text(text, priority=True)
         elif surprise == "love":
             self.change("bonheur", 20)
             for _ in range(10):

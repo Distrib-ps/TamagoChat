@@ -2,6 +2,7 @@
 import random
 import time
 
+from . import sprites as sp
 from .config import APP_VERSION, CH, CW, DECAY_PER_S, FPS, SIDE, SLEEP_GAIN_PER_S, STATS, TOP
 from .phrases import NEED_PHRASE, PHRASES
 
@@ -227,6 +228,8 @@ class BehaviorMixin:
         y = self.yarn
         S = self.S
         area = self.area()
+        rows = sp.XMAS_YARNS[y["xmas"]][1] if y.get("xmas") else sp.YARN
+        half = len(rows[0]) / 2                                       # demi-largeur de la pelote
         # physique de la pelote
         y["x"] += y["vx"]
         y["vx"] *= 0.95
@@ -235,8 +238,8 @@ class BehaviorMixin:
         if y["h"] <= 0:
             y["h"] = 0
             y["vh"] = -y["vh"] * 0.45 if abs(y["vh"]) > S else 0
-        if y["x"] < area[0] + 4 * S or y["x"] > area[2] - 4 * S:
-            y["x"] = max(area[0] + 4 * S, min(area[2] - 4 * S, y["x"]))
+        if y["x"] < area[0] + half * S or y["x"] > area[2] - half * S:
+            y["x"] = max(area[0] + half * S, min(area[2] - half * S, y["x"]))
             y["vx"] = -y["vx"]
         # le chat la poursuit
         cx = self.x + (SIDE + 12) * S
@@ -256,7 +259,7 @@ class BehaviorMixin:
                 y["pounce"] = 8
                 self.spawn("sparkle", (y["x"] - self.x) / S - 2, CH - 12, vy=-0.15, life=10)
         # garder la pelote dans le canvas
-        y["x"] = max(self.x + 4 * S, min(self.x + (CW - 4) * S, y["x"]))
+        y["x"] = max(self.x + half * S, min(self.x + (CW - half) * S, y["x"]))
         if self.st_t >= self.st_len:
             self.change("bonheur", 25)
             self.change("energie", -12)

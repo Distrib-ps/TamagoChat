@@ -162,9 +162,11 @@ class RenderMixin:
         for key, build, ux, uy in self.reaction_extras() + self.christmas_extras():
             self.blit(key, build, ux, uy)
         if st == "play" and self.yarn:
-            ux = (self.yarn["x"] - self.x) / self.S - 4
-            uy = CH - 7 - self.yarn["h"] / self.S
-            self.blit(("yarn",), lambda: sp.YARN, ux, uy)
+            xmas = self.yarn.get("xmas")                 # pelote de Noël du père Noël (toutes tailles)
+            rows = sp.XMAS_YARNS[xmas][1] if xmas else sp.YARN
+            ux = (self.yarn["x"] - self.x) / self.S - len(rows[0]) / 2
+            uy = CH - len(rows) - self.yarn["h"] / self.S
+            self.blit(("yarn", xmas), lambda: rows, ux, uy)
         for p in self.particles:
             if p["kind"] in ("snow", "snow_big"):
                 continue
