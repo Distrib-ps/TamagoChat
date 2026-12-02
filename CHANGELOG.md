@@ -1,3 +1,9 @@
+## [1.8.0](https://github.com/Distrib-ps/TamagoChat/compare/v1.7.1...v1.8.0) (2026-12-02)
+
+### Features
+
+* les pelotes du père Noël, plus fréquentes et de toutes les tailles ([#18](https://github.com/Distrib-ps/TamagoChat/issues/18)) ([7a415cb](https://github.com/Distrib-ps/TamagoChat/commit/7a415cb68b58402f6d1a5e42887235d4019e8c3b))
+
 ## [1.7.1](https://github.com/Distrib-ps/TamagoChat/compare/v1.7.0...v1.7.1) (2026-12-01)
 
 ### Bug Fixes
