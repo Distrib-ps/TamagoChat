@@ -1,7 +1,7 @@
 export const ACTION_GROUPS = [
   ["Soins", [["feed", "Manger", "food"], ["drink", "Boire", "water"], ["pet", "Caresse", "pet"],
-             ["love", "Pluie de câlins", "hearts"], ["play", "Pelote", "yarn"], ["sleep", "Sieste", "sleep"],
-             ["wake", "Réveiller", "wake"], ["meow", "Miaou", "paw"]]],
+             ["love", "Pluie de câlins", "hearts"], ["play", "Pelote", "yarn"], ["plush", "Peluche souris", "plush"],
+             ["sleep", "Sieste", "sleep"], ["wake", "Réveiller", "wake"], ["meow", "Miaou", "paw"]]],
   ["Bêtises", [["crazy", "Crise de folie", "crazy"], ["crazy_xl", "Folie XXL (30 s)", "crazy"],
                ["flies", "Mouches", "flies"], ["swarm", "Nuée de mouches", "flies"], ["jump", "Grand saut", "jump"],
                ["drop", "Tomber du ciel", "comet"], ["screen", "Changer d'écran", "screen"],
@@ -17,7 +17,8 @@ export const STATES = {
   play: "joue à la pelote", pet: "se fait câliner", crazy: "fait une crise de folie !",
   hunt: "chasse une mouche", drag: "est porté", fall: "tombe", hidden: "joue à cache-cache",
   groom: "fait sa toilette", stretch: "s'étire", sneeze: "éternue", chase_tail: "court après sa queue",
-  cross_eyed: "louche sur une coccinelle",
+  cross_eyed: "louche sur une coccinelle", play_plush: "joue avec sa peluche souris",
+  gift: "ouvre un cadeau", lick_snow: "attrape des flocons",
 };
 
 export const STATS = [["satiete", "Satiété"], ["hydratation", "Hydratation"], ["bonheur", "Bonheur"], ["energie", "Énergie"]];

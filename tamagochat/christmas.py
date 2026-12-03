@@ -233,8 +233,9 @@ class ChristmasMixin:
         return False
 
     # ---------------------------------------------------------- cadeaux
-    def start_gift(self, from_sleigh=False):
-        """Un cadeau tombe à côté de lui, tremble, s'ouvre... surprise !"""
+    def start_gift(self, from_sleigh=False, surprise=None):
+        """Un cadeau tombe à côté de lui, tremble, s'ouvre... surprise !
+        surprise : le contenu imposé (depuis la page admin), sinon tiré au sort."""
         if self.state in ("gift", "hidden", "drag") or (self.busy() and self.state != "crazy"):
             return
         if self.y < self.ground() - 1:
@@ -242,11 +243,11 @@ class ChristmasMixin:
         if self.state == "sleep":
             self.set_state("idle")
         self.take_over()
-        if not from_sleigh:
+        if not (from_sleigh or surprise):
             self.schedule_gift()
         surprises = {"yarn": 35, "mouse": 20, "treat": 12, "love": 15, "snow": 10,
                      "flies": 8}                                               # sur 100
-        self.gift = random.choices(list(surprises), weights=list(surprises.values()))[0]
+        self.gift = surprise or random.choices(list(surprises), weights=list(surprises.values()))[0]
         self.gift_yarn = random.choice(list(sp.XMAS_YARNS))       # quelle pelote, si c'en est une
         self.set_state("gift", GIFT_END)
         self.say("gift", chance=0.8)

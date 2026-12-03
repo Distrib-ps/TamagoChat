@@ -339,6 +339,17 @@ export const ICONS = {
     "KKKKCKKKK",
     "....C....",
   ],
+  plush: [
+    ".........",
+    ".....KK..",
+    "....KPPK.",
+    "..KKKAPK.",
+    ".KAAAAAEK",
+    "K.KAAAAAP",
+    "K.KaaaaK.",
+    ".KKKKKKK.",
+    ".........",
+  ],
   gift: [
     "..GG.GG..",
     "...GGG...",

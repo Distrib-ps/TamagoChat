@@ -70,9 +70,10 @@ class TestReactions(unittest.TestCase):
             server = f.read()
         with open(os.path.join(root, "web", "src", "constants.js"), encoding="utf-8") as f:
             admin = f.read()
-        for kind in REACTIONS:                               # action à distance acceptée et affichée
+        for kind in REACTIONS + ("plush",):                  # action à distance acceptée et affichée
             self.assertIn(f'"{kind}"', server)
             self.assertIn(f'["{kind}"', admin)
+        self.assertIn("play_plush:", admin)                  # état « joue avec sa peluche »
 
 
 class TestMenuIcons(unittest.TestCase):
