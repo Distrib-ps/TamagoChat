@@ -1,3 +1,10 @@
+## [1.9.0](https://github.com/Distrib-ps/TamagoChat/compare/v1.8.0...v1.9.0) (2026-12-03)
+
+### Features
+
+* la peluche souris, nouveau cadeau du père Noël (et depuis la page admin) ([#20](https://github.com/Distrib-ps/TamagoChat/issues/20)) ([3368d2b](https://github.com/Distrib-ps/TamagoChat/commit/3368d2b3d67ca5ecf837339acabe8411f8d11267))
+* **web:** prévenir des messages reçus quand l'onglet est caché ([#19](https://github.com/Distrib-ps/TamagoChat/issues/19)) ([6d10e28](https://github.com/Distrib-ps/TamagoChat/commit/6d10e2829196fcd6ada617006b6efea374f7ddc3))
+
 ## [1.8.0](https://github.com/Distrib-ps/TamagoChat/compare/v1.7.1...v1.8.0) (2026-12-02)
 
 ### Features
