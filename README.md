@@ -21,8 +21,8 @@ Minou se promène au-dessus de la barre des tâches (Windows) ou du Dock (macOS)
 nourrit, il parle, chasse les mouches, fait sa toilette, s'étire, éternue, court après sa queue, louche
 sur une coccinelle et pique des crises de folie. On l'habille comme on veut : chapeau, lunettes,
 nœud papillon ou écharpe, pull. En décembre, un mode Noël le met en fête : tenue de père Noël, de
-renne ou de lutin, averses de neige, traîneau du père Noël qui lui lâche des cadeaux, compte à
-rebours, menu et bulle décorés. Avec le serveur optionnel, on peut aussi lui envoyer des messages et
+renne ou de lutin, averses de neige, traîneau du père Noël qui lui lâche des cadeaux (pelotes de toutes tailles, peluche souris
+qu'il poursuit et serre contre lui...), compte à rebours, menu et bulle décorés. Avec le serveur optionnel, on peut aussi lui envoyer des messages et
 des bêtises à distance depuis une page web.
 
 ## Fonctionnalités

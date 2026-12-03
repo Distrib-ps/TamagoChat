@@ -138,10 +138,17 @@ class TestChristmas(unittest.TestCase):
     def test_sprites_and_theme(self):
         for rows in (sprites.FLAKE, sprites.FLAKE_BIG, sprites.GIFT_LID, sprites.GIFT_BOX,
                      sprites.GIFT_OPEN, sprites.HOLLY, sprites.make_sleigh(0), sprites.make_sleigh(1, "left"),
+                     sprites.MOUSE_TOY,
                      *(rows for _, rows in sprites.XMAS_YARNS.values())):
             self.assertEqual(len({len(r) for r in rows}), 1)
             self.assertTrue(set("".join(rows)) <= set(sprites.PALETTE) | {"."})
         self.assertEqual(len(sprites.GIFT_LID[0]), len(sprites.GIFT_BOX[0]))
+        # la peluche souris regarde là où elle file et fait des culbutes en l'air
+        toy = {"toy": "mouse", "face": -1, "spin": 2, "h": 5}
+        (_, face, upside), rows = sprites.toy_sprite(toy, t=3)
+        self.assertEqual((face, upside), (-1, True))
+        self.assertEqual(rows, sprites.flip(sprites.MOUSE_TOY)[::-1])
+        self.assertEqual(sprites.toy_sprite({"xmas": None})[1], sprites.YARN)
         from tamagochat import theme
         theme.set_festive(True)
         self.assertTrue(theme.festive)
