@@ -90,6 +90,11 @@ class RenderMixin:
             mouth = "open" if (t // 3) % 2 else "normal"
         elif st in ("drag", "fall"):
             eyes, mouth, tail = "open", "open", "side"
+        elif st == "play" and self.yarn and self.yarn.get("hug"):
+            # il serre sa peluche souris et la mordille
+            eyes, blush = "happy", True
+            mouth = "open" if (t // 5) % 2 else "normal"
+            tail = "side" if (t // 6) % 2 else "up"
         elif st == "play":
             eyes, mouth = "happy", "open"
             tail = "side" if (t // 4) % 2 else "up"
@@ -162,11 +167,10 @@ class RenderMixin:
         for key, build, ux, uy in self.reaction_extras() + self.christmas_extras():
             self.blit(key, build, ux, uy)
         if st == "play" and self.yarn:
-            xmas = self.yarn.get("xmas")                 # pelote de Noël du père Noël (toutes tailles)
-            rows = sp.XMAS_YARNS[xmas][1] if xmas else sp.YARN
+            key, rows = sp.toy_sprite(self.yarn, self.t)   # pelote (de Noël) ou peluche souris
             ux = (self.yarn["x"] - self.x) / self.S - len(rows[0]) / 2
             uy = CH - len(rows) - self.yarn["h"] / self.S
-            self.blit(("yarn", xmas), lambda: rows, ux, uy)
+            self.blit(key, lambda rows=rows: rows, ux, uy)   # rows=rows : la boucle d'après le réutilise
         for p in self.particles:
             if p["kind"] in ("snow", "snow_big"):
                 continue

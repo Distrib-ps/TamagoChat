@@ -228,21 +228,28 @@ class BehaviorMixin:
         y = self.yarn
         S = self.S
         area = self.area()
-        rows = sp.XMAS_YARNS[y["xmas"]][1] if y.get("xmas") else sp.YARN
-        half = len(rows[0]) / 2                                       # demi-largeur de la pelote
-        # physique de la pelote
+        mouse = y.get("toy") == "mouse"
+        rows = sp.toy_sprite(y)[1]
+        half = len(rows[0]) / 2                                       # demi-largeur du jouet
+        cx = self.x + (SIDE + 12) * S
+        if y["hug"]:                         # câlin à la peluche : elle reste entre ses pattes
+            self.st_hug(y, cx)
+            return
+        # physique du jouet (la peluche glisse plus loin et rebondit moins que la pelote)
         y["x"] += y["vx"]
-        y["vx"] *= 0.95
+        y["vx"] *= 0.97 if mouse else 0.95
+        if abs(y["vx"]) > 0.3 * S:
+            y["face"] = 1 if y["vx"] > 0 else -1
         y["vh"] -= 0.3 * S
         y["h"] += y["vh"]
         if y["h"] <= 0:
             y["h"] = 0
-            y["vh"] = -y["vh"] * 0.45 if abs(y["vh"]) > S else 0
+            y["vh"] = -y["vh"] * (0.3 if mouse else 0.45) if abs(y["vh"]) > S else 0
+            y["spin"] = max(0, y["spin"] - 1) if y["vh"] else 0
         if y["x"] < area[0] + half * S or y["x"] > area[2] - half * S:
             y["x"] = max(area[0] + half * S, min(area[2] - half * S, y["x"]))
             y["vx"] = -y["vx"]
-        # le chat la poursuit
-        cx = self.x + (SIDE + 12) * S
+        # le chat le poursuit
         dist = y["x"] - cx
         y["pounce"] = max(0, y["pounce"] - 1)
         if abs(dist) > 11 * S:
@@ -254,20 +261,58 @@ class BehaviorMixin:
         else:
             y["chasing"] = False
             if abs(y["vx"]) < 0.5 * S and y["h"] == 0:
-                y["vx"] = random.choice((-1, 1)) * random.uniform(5, 9) * S / 4
-                y["vh"] = random.uniform(2, 4) * S / 4
-                y["pounce"] = 8
-                self.spawn("sparkle", (y["x"] - self.x) / S - 2, CH - 12, vy=-0.15, life=10)
-        # garder la pelote dans le canvas
+                if (mouse and y["hugs"] < 3 and self.st_t > 3 * FPS and not y["pounce"]
+                        and random.random() < 0.3):
+                    y["hugs"] += 1                    # attrapée ! un câlin avant de la relancer
+                    y["hug"] = int(2.2 * FPS)
+                    self.say_text(random.choice(["Attrapée !", "Je te tiens !", "Couic !",
+                                                 "Gnac gnac gnac..."]))
+                else:
+                    y["vx"] = random.choice((-1, 1)) * random.uniform(5, 9) * S / 4
+                    y["vh"] = random.uniform(1, 2.5 if mouse else 4) * S / 4
+                    y["pounce"] = 8
+                    self.spawn("sparkle", (y["x"] - self.x) / S - 2, CH - 12, vy=-0.15, life=10)
+                    if mouse and random.random() < 0.3:
+                        self.say_text("Couic !", secs=1.2)
+        # garder le jouet dans le canvas
         y["x"] = max(self.x + half * S, min(self.x + (CW - half) * S, y["x"]))
         if self.st_t >= self.st_len:
-            self.change("bonheur", 25)
+            if mouse and not y["final"]:          # un dernier gros câlin avant de finir
+                y["final"] = True
+                y["hug"] = int(3 * FPS)
+                self.st_len += y["hug"] + 1
+                self.say_text(random.choice(["Ma souris préférée...", "Je t'aime, petite souris !",
+                                             "Tu es à moi pour toujours !"]))
+                return
+            self.change("bonheur", 30 if mouse else 25)
             self.change("energie", -12)
             self.change("satiete", -5)
             self.change("hydratation", -8)
             self.yarn = None
-            self.say("play_end")
+            if mouse:
+                self.say_text(random.choice(["Je la garde pour la sieste !", "Quelle partie !",
+                                             "Cette souris est à moi !"]))
+            else:
+                self.say("play_end")
             self.set_state("idle")
+
+    def st_hug(self, y, cx):
+        """Il serre la peluche contre lui, la mordille, des coeurs s'envolent... puis la relance."""
+        S = self.S
+        y["x"], y["h"], y["vx"], y["vh"], y["spin"], y["chasing"] = cx, 0, 0.0, 0.0, 0, False
+        y["hug"] -= 1
+        if y["hug"] % 9 == 0:
+            self.spawn("heart", SIDE + random.uniform(2, 20), TOP + random.uniform(0, 8),
+                       vx=random.uniform(-0.2, 0.2), vy=random.uniform(-0.4, -0.2), life=28)
+        if y["hug"] == 0 and not y["final"] and self.st_t < self.st_len:   # et hop, en l'air !
+            y["face"] = random.choice((-1, 1))
+            y["vx"] = y["face"] * random.uniform(6, 10) * S / 4
+            y["vh"] = random.uniform(8, 10) * S / 4
+            y["spin"] = 3
+            y["pounce"] = 10
+            for _ in range(4):
+                self.spawn("sparkle", SIDE + random.uniform(4, 18), CH - 10,
+                           vx=random.uniform(-0.3, 0.3), vy=random.uniform(-0.4, -0.15), life=12)
 
     def st_crazy(self):
         cz, S = self.crazy, self.S

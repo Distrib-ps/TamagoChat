@@ -30,6 +30,8 @@ PALETTE = {
     "k": "#26262e",  # corps de mouche
     "F": "#cfe6f5",  # ailes de mouche
     "f": "#e8455a",  # yeux de mouche
+    "A": "#a8a2b8",  # peluche souris
+    "a": "#d4cfe0",  # peluche souris clair
 }
 
 
@@ -512,6 +514,32 @@ XMAS_YARNS = {
     "candyfloss": ("barbe à papa", make_xmas_yarn(16, ("Y", "y"), "S")),
 }
 YARN_XMAS = XMAS_YARNS["candy"][1]
+
+# peluche souris (cadeau du père Noël), tournée vers la droite
+MOUSE_TOY = [
+    "............KKK....",
+    "...........KPPPK...",
+    "...........KPPAK...",
+    "........KKKKKKAKK..",
+    "......KKaAAAAAAEAK.",
+    ".KK..KaaAAAAAAAAAPK",
+    "K..KKAaAAAAAAAAAAK.",
+    "K...KAAAAAAAAaaaK..",
+    ".K.KAAAAAAaaaaaKK..",
+    "..KKKKKKKKKKKKKK...",
+]
+
+
+def toy_sprite(toy, t=0):
+    """(clé, dessin) du jouet de la partie (dict de actions.act_play) : pelote, pelote de Noël
+    ou peluche souris, tournée dans le sens où elle file et qui fait des culbutes en l'air."""
+    if toy.get("toy") == "mouse":
+        face = toy.get("face", 1)
+        upside = bool(toy.get("spin") and toy["h"] > 0 and (t // 3) % 2)
+        rows = MOUSE_TOY if face > 0 else flip(MOUSE_TOY)
+        return ("mouse", face, upside), (rows[::-1] if upside else rows)
+    xmas = toy.get("xmas")
+    return ("yarn", xmas), (XMAS_YARNS[xmas][1] if xmas else YARN)
 
 def add_outline(rows, ch, around="kf"):
     """Entoure (1 px) les pixels de `around` avec `ch`, en agrandissant le sprite."""

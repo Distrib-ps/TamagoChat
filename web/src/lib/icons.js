@@ -26,6 +26,8 @@ export const PALETTE = {
   F: "#cfe6f5",
   f: "#e8455a",
   w: "#f4f6f8",
+  A: "#a8a2b8",
+  a: "#d4cfe0",
 };
 
 export const ICONS = {
@@ -336,6 +338,17 @@ export const ICONS = {
     "KVGVVVvVK",
     "KKKKCKKKK",
     "....C....",
+  ],
+  plush: [
+    ".........",
+    ".....KK..",
+    "....KPPK.",
+    "..KKKAPK.",
+    ".KAAAAAEK",
+    "K.KAAAAAP",
+    "K.KaaaaK.",
+    ".KKKKKKK.",
+    ".........",
   ],
   gift: [
     "..GG.GG..",

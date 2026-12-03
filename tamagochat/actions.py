@@ -67,9 +67,10 @@ class ActionsMixin:
             return
         self.set_state("drink", 70)
 
-    def act_play(self, festive=None):
+    def act_play(self, festive=None, toy=None, launch=None):
         """festive : une pelote de Noël (cadeau du père Noël : nom dans sprites.XMAS_YARNS),
-        et une partie plus longue."""
+        toy="mouse" : la peluche souris ; les deux font une partie plus longue.
+        launch : (x, hauteur, vx, vh) du jouet au départ, s'il sort d'un cadeau."""
         if self.busy():
             return
         if self.stats["energie"] < 20:
@@ -77,11 +78,18 @@ class ActionsMixin:
             return
         cx = self.x + (SIDE + 12) * self.S
         side = random.choice((-1, 1))
-        self.yarn = {"x": cx + side * 14 * self.S, "vx": side * 2.0 * self.S,
-                     "h": 6 * self.S, "vh": 0.0, "chasing": False, "pounce": 0,
-                     "xmas": festive if festive in sp.XMAS_YARNS else None}
-        self.set_state("play", 320 if festive else 220)
-        self.say("play")
+        x, h, vx, vh = launch or (cx + side * 14 * self.S, 6 * self.S, side * 2.0 * self.S, 0.0)
+        mouse = toy == "mouse"
+        self.yarn = {"x": x, "vx": vx, "h": h, "vh": vh, "chasing": False, "pounce": 0,
+                     "xmas": festive if festive in sp.XMAS_YARNS else None,
+                     "toy": "mouse" if mouse else None, "face": 1 if vx >= 0 else -1,
+                     "spin": 12 if mouse and launch else 0, "hug": 0, "hugs": 0, "final": False}
+        self.set_state("play", 320 if (festive or mouse) else 220)
+        if mouse:
+            self.say_text(random.choice(["Couic couic ! Je vais t'attraper !",
+                                         "Reviens ici, petite souris !", "À moi la souris !"]))
+        else:
+            self.say("play")
 
     def act_sleep(self):
         if self.state == "sleep":

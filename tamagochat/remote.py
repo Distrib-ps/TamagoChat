@@ -141,10 +141,16 @@ class Remote(threading.Thread):
 
 
 class RemoteMixin:
+    def shown_state(self):
+        """L'état affiché dans la page admin (la peluche se distingue de la pelote)."""
+        if self.state == "play" and self.yarn and self.yarn.get("toy") == "mouse":
+            return "play_plush"
+        return self.state
+
     def remote_snapshot(self):
         d = self.data
         return {"cat_id": d["remote_id"], "secret": d["remote_secret"],
-                "name": d["name"], "version": APP_VERSION, "state": self.state,
+                "name": d["name"], "version": APP_VERSION, "state": self.shown_state(),
                 "stats": {k: round(v, 1) for k, v in self.stats.items()},
                 "accept": bool(d["remote_messages"]),
                 "auto_update": bool(d["auto_update"]),
@@ -291,6 +297,11 @@ class RemoteMixin:
             if self.state == "sleep":
                 self.set_state("idle")
             self.act_play()
+        elif action == "plush":            # la peluche souris arrive dans un cadeau (même hors Noël)
+            if self.state in ("play", "sleep"):
+                self.yarn = None
+                self.set_state("idle")
+            self.start_gift(surprise="mouse")
         elif action == "meow":
             self.say_text(random.choice(["Miaou !", "MIAOU !", "Miaaaou ?", "Mrrrp !"]),
                           priority=True)

@@ -233,8 +233,9 @@ class ChristmasMixin:
         return False
 
     # ---------------------------------------------------------- cadeaux
-    def start_gift(self, from_sleigh=False):
-        """Un cadeau tombe à côté de lui, tremble, s'ouvre... surprise !"""
+    def start_gift(self, from_sleigh=False, surprise=None):
+        """Un cadeau tombe à côté de lui, tremble, s'ouvre... surprise !
+        surprise : le contenu imposé (depuis la page admin), sinon tiré au sort."""
         if self.state in ("gift", "hidden", "drag") or (self.busy() and self.state != "crazy"):
             return
         if self.y < self.ground() - 1:
@@ -242,10 +243,11 @@ class ChristmasMixin:
         if self.state == "sleep":
             self.set_state("idle")
         self.take_over()
-        if not from_sleigh:
+        if not (from_sleigh or surprise):
             self.schedule_gift()
-        surprises = {"yarn": 40, "treat": 15, "love": 20, "snow": 15, "flies": 10}   # sur 100
-        self.gift = random.choices(list(surprises), weights=list(surprises.values()))[0]
+        surprises = {"yarn": 35, "mouse": 20, "treat": 12, "love": 15, "snow": 10,
+                     "flies": 8}                                               # sur 100
+        self.gift = surprise or random.choices(list(surprises), weights=list(surprises.values()))[0]
         self.gift_yarn = random.choice(list(sp.XMAS_YARNS))       # quelle pelote, si c'en est une
         self.set_state("gift", GIFT_END)
         self.say("gift", chance=0.8)
@@ -264,6 +266,10 @@ class ChristmasMixin:
             self.next_decision = random.randint(3 * FPS, 6 * FPS)
             if surprise == "yarn":
                 self.act_play(festive=self.gift_yarn)
+            elif surprise == "mouse":                # la peluche saute hors de la boîte
+                S = self.S
+                self.act_play(toy="mouse", launch=(self.x + (GIFT_X + 4.5) * S, 5 * S,
+                                                   1.2 * S, 1.4 * S))
             elif surprise == "flies":
                 self.spawn_flies(manual=True, count=2)
 
@@ -281,6 +287,10 @@ class ChristmasMixin:
                     f"Une pelote {label} ! À moi !" if size <= 12 else
                     f"Une pelote {label} GÉANTE !! À moi !")
             self.say_text(text, priority=True)
+        elif surprise == "mouse":
+            self.change("bonheur", 8)
+            self.say_text(random.choice(["Une peluche souris !! Couic couic !",
+                                         "Une souris rien que pour moi !"]), priority=True)
         elif surprise == "love":
             self.change("bonheur", 20)
             for _ in range(10):
@@ -315,7 +325,14 @@ class ChristmasMixin:
             return [(("gift_lid",), lambda: sp.GIFT_LID, x, y - len(sp.GIFT_LID)),
                     (("gift_box",), lambda: sp.GIFT_BOX, x, y)]
         lift = min(14, (self.st_t - GIFT_POP) * 0.9)
-        return [(("gift_open",), lambda: sp.GIFT_OPEN, x, y),
+        peek = []
+        if self.gift == "mouse":                   # la peluche sort la tête de la boîte et gigote
+            k = self.st_t - GIFT_POP
+            rise = min(10, k * 1.5) + (1 if k > 10 and (k // 5) % 2 else 0)
+            rows = sp.MOUSE_TOY
+            peek = [(("mouse", 1, False), lambda rows=rows: rows, x + 4.5 - len(rows[0]) / 2,
+                     y + 1 - rise)]                        # posée sur la boîte
+        return peek + [(("gift_open",), lambda: sp.GIFT_OPEN, x, y),
                 (("gift_lid",), lambda: sp.GIFT_LID, x + lift * 0.4, y - len(sp.GIFT_LID) - lift)]
 
     def gift_sprite(self):
