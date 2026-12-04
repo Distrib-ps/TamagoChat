@@ -91,6 +91,13 @@ class ActionsMixin:
         else:
             self.say("play")
 
+    def act_plush(self):
+        """La peluche souris tombe du ciel à côté de lui en culbutant, et il joue avec."""
+        S = self.S
+        side = random.choice((-1, 1))
+        cx = self.x + (SIDE + 12) * S
+        self.act_play(toy="mouse", launch=(cx + side * 16 * S, 24 * S, -side * 0.4 * S, 0.0))
+
     def act_sleep(self):
         if self.state == "sleep":
             self.wake("wake")

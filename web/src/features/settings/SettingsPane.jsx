@@ -1,6 +1,7 @@
 import { OldVersionNote, RemoteStatusNote } from "../cats/CatNotes.jsx";
 import { BehaviorCard } from "./BehaviorCard.jsx";
 import { GaugesCard } from "./GaugesCard.jsx";
+import { GiftsCard } from "./GiftsCard.jsx";
 import { NameCard } from "./NameCard.jsx";
 import { WardrobeCard } from "./WardrobeCard.jsx";
 
@@ -30,6 +31,8 @@ export function SettingsPane({ cat, store, send }) {
         <BehaviorCard value={value} pending={pending} set={set} disabled={disabled} />
         {cat.settings.accessories !== undefined &&
           <WardrobeCard value={value} pending={pending} set={set} disabled={disabled} />}
+        {cat.settings.gift_odds !== undefined &&
+          <GiftsCard value={value} pending={pending} set={set} disabled={disabled} />}
       </div>
     </section>
   );

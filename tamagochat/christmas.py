@@ -25,6 +25,28 @@ GIFT_X = SIDE + CAT_W + 1             # le cadeau se pose à droite du chat (en 
 GIFT_FLOOR = CH - len(sp.GIFT_BOX)    # haut de la boîte posée par terre
 GIFT_LAND, GIFT_POP, GIFT_END = int(0.7 * FPS), int(2.0 * FPS), int(4.2 * FPS)
 GIFT_MINUTES = (20, 40)               # passage du père Noël (avec un cadeau)
+# ce qu'il peut y avoir dans un cadeau : clé -> (libellé, chances par défaut sur 100, par pas
+# de 5 comme les réglettes) ;
+# l'utilisateur les règle dans Noël > Contenu des cadeaux (data["gift_odds"])
+GIFTS = {
+    "yarn": ("Pelote de Noël", 35),
+    "mouse": ("Peluche souris", 20),
+    "love": ("Paquet de câlins", 15),
+    "treat": ("Croquettes de Noël", 10),
+    "snow": ("Neige", 10),
+    "flies": ("Mouches", 10),
+}
+
+
+def clean_odds(odds):
+    """Chances réglées -> {cadeau: 0 à 100}, la valeur par défaut pour ce qui manque."""
+    odds = odds if isinstance(odds, dict) else {}
+    out = {}
+    for key, (_, default) in GIFTS.items():
+        v = odds.get(key, default)
+        ok = isinstance(v, (int, float)) and not isinstance(v, bool)
+        out[key] = max(0, min(100, round(v))) if ok else default
+    return out
 LICK_LEN = int(3.5 * FPS)
 SLEIGH_SECONDS = 7                    # temps pour traverser l'écran
 SLEIGH_RUNS = {(f, d): pixel_runs(sp.make_sleigh(f, d)) for f in (0, 1) for d in ("right", "left")}
@@ -245,12 +267,16 @@ class ChristmasMixin:
         self.take_over()
         if not (from_sleigh or surprise):
             self.schedule_gift()
-        surprises = {"yarn": 35, "mouse": 20, "treat": 12, "love": 15, "snow": 10,
-                     "flies": 8}                                               # sur 100
-        self.gift = surprise or random.choices(list(surprises), weights=list(surprises.values()))[0]
+        odds = self.gift_odds()
+        self.gift = surprise or random.choices(list(odds), weights=list(odds.values()))[0]
         self.gift_yarn = random.choice(list(sp.XMAS_YARNS))       # quelle pelote, si c'en est une
         self.set_state("gift", GIFT_END)
         self.say("gift", chance=0.8)
+
+    def gift_odds(self):
+        """Les chances réglées par l'utilisateur ; tout à 0 : celles par défaut."""
+        odds = clean_odds(self.data.get("gift_odds"))
+        return odds if sum(odds.values()) else {k: v for k, (_, v) in GIFTS.items()}
 
     def st_gift(self):
         t = self.st_t

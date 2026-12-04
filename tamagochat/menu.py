@@ -36,6 +36,7 @@ class MenuMixin:
             Item("Donner à manger", self.act_feed, icon="food"),
             Item("Donner à boire", self.act_drink, icon="water"),
             Item("Jouer avec la pelote", self.act_play, icon="yarn"),
+            Item("Jouer avec la peluche souris", self.act_plush, icon="plush"),
             Item("Le réveiller", self.act_sleep, icon="wake") if self.state == "sleep"
             else Item("Faire une sieste", self.act_sleep, icon="sleep"),
             Item("Le calmer !" if self.state == "crazy" else "Crise de folie !", self.act_crazy,
@@ -65,6 +66,7 @@ class MenuMixin:
                   for key, (label, _) in LOOKS.items()]
         return [Item("Appeler le père Noël", self.start_sleigh, icon="gift"),
                 Item("Ouvrir un cadeau", self.start_gift, icon="star"),
+                Item("Contenu des cadeaux...", self.open_gift_odds, icon="options"),
                 Item("Tenue de Noël", icon="tree", items=looks)]
 
     def option_items(self):

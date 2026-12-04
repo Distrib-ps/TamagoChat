@@ -43,6 +43,7 @@ ACTIONS = ("crazy", "flies", "sleep", "wake", "pet", "feed", "drink", "play", "m
            "groom", "stretch", "sneeze", "chase_tail", "cross_eyed")
 SIZES = ("Petit", "Moyen", "Grand")
 ACCESSORY_SLOTS = ("hat", "glasses", "neck", "body")      # la liste des accessoires est dans l'app
+GIFT_KEYS = ("yarn", "mouse", "love", "treat", "snow", "flies")   # cadeaux de Noël (christmas.GIFTS)
 MAX_PHRASES_JSON = 200_000
 HEX32 = re.compile(r"^[0-9a-f]{32}$")
 

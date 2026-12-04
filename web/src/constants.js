@@ -21,6 +21,10 @@ export const STATES = {
   gift: "ouvre un cadeau", lick_snow: "attrape des flocons",
 };
 
+// cadeaux de Noël : [clé, libellé, chances par défaut sur 100] (les mêmes que christmas.GIFTS)
+export const GIFTS = [["yarn", "Pelote de Noël", 35], ["mouse", "Peluche souris", 20], ["love", "Paquet de câlins", 15],
+  ["treat", "Croquettes de Noël", 10], ["snow", "Neige", 10], ["flies", "Mouches", 10]];
+
 export const STATS = [["satiete", "Satiété"], ["hydratation", "Hydratation"], ["bonheur", "Bonheur"], ["energie", "Énergie"]];
 export const STAT_LABEL = Object.fromEntries(STATS);
 export const STAT_ICON = { satiete: "food", hydratation: "water", bonheur: "pet", energie: "wake" };

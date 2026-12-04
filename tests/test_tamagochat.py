@@ -127,6 +127,38 @@ class TestWardrobe(unittest.TestCase):
                 self.assertIn(f'["{item}", "{text}"]', web)
 
 
+class TestGiftOdds(unittest.TestCase):
+    def test_gift_odds(self):
+        from types import SimpleNamespace
+        from tamagochat.christmas import GIFTS, ChristmasMixin, clean_odds
+        defaults = {k: v for k, (_, v) in GIFTS.items()}
+        self.assertEqual(sum(defaults.values()), 100)
+        self.assertTrue(all(v % 5 == 0 for v in defaults.values()))   # pas des réglettes
+        self.assertEqual(clean_odds(None), defaults)
+        # valeurs bornées, inconnues ignorées, manquantes ou invalides remises par défaut
+        got = clean_odds({"mouse": 250, "yarn": -3, "snow": "beaucoup", "flies": True, "x": 9})
+        self.assertEqual((got["mouse"], got["yarn"], got["snow"], got["flies"], "x" in got),
+                         (100, 0, 10, 10, False))
+        cat = SimpleNamespace(data={"gift_odds": {k: 0 for k in GIFTS} | {"mouse": 40}})
+        self.assertEqual(ChristmasMixin.gift_odds(cat), {k: 40 if k == "mouse" else 0 for k in GIFTS})
+        cat.data["gift_odds"] = {k: 0 for k in GIFTS}           # tout à 0 : chances par défaut
+        self.assertEqual(ChristmasMixin.gift_odds(cat), defaults)
+
+    def test_web_and_server_know_the_gifts(self):
+        from tamagochat.christmas import GIFTS
+        from tamagochat.config import REMOTE_SETTINGS
+        root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        with open(os.path.join(root, "web", "src", "constants.js"), encoding="utf-8") as f:
+            web = f.read()
+        with open(os.path.join(root, "server", "tamagochat_server", "settings.py"), encoding="utf-8") as f:
+            server = f.read()
+        server_keys = server.split("GIFT_KEYS = (")[1].split(")")[0]
+        self.assertEqual(server_keys, ", ".join(f'"{k}"' for k in GIFTS))
+        for key, (label, default) in GIFTS.items():
+            self.assertIn(f'["{key}", "{label}", {default}]', web)
+        self.assertTrue({"christmas", "gift_odds"} <= set(REMOTE_SETTINGS))
+
+
 @unittest.skipUnless(sys.platform == "darwin", "macOS seulement")
 class TestMacHttps(unittest.TestCase):
     def test_root_certificates_loaded(self):

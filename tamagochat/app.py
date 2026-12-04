@@ -77,6 +77,7 @@ class App(BehaviorMixin, ActionsMixin, HuntMixin, ReactionsMixin, ChristmasMixin
         self.stats_win = None
         self.phrases_win = None
         self.wardrobe_win = None
+        self.odds_win = None
         self.crazy = None
         self.after_land = None
         self.last_clock = time.time()
@@ -216,7 +217,7 @@ class App(BehaviorMixin, ActionsMixin, HuntMixin, ReactionsMixin, ChristmasMixin
             wins.append(self.bubble.win)
         if self.sleigh and self.sleigh.active:
             wins.append(self.sleigh.win)
-        for w in (self.stats_win, self.phrases_win, self.reply_win, self.wardrobe_win):
+        for w in (self.stats_win, self.phrases_win, self.reply_win, self.wardrobe_win, self.odds_win):
             if w is not None and w.winfo_exists():
                 wins.append(w)
         desktop.keep_on_top(wins)

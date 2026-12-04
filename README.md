@@ -22,7 +22,7 @@ nourrit, il parle, chasse les mouches, fait sa toilette, s'étire, éternue, cou
 sur une coccinelle et pique des crises de folie. On l'habille comme on veut : chapeau, lunettes,
 nœud papillon ou écharpe, pull. En décembre, un mode Noël le met en fête : tenue de père Noël, de
 renne ou de lutin, averses de neige, traîneau du père Noël qui lui lâche des cadeaux (pelotes de toutes tailles, peluche souris
-qu'il poursuit et serre contre lui...), compte à rebours, menu et bulle décorés. Avec le serveur optionnel, on peut aussi lui envoyer des messages et
+qu'il poursuit et serre contre lui... dans les proportions qu'on choisit), compte à rebours, menu et bulle décorés. Avec le serveur optionnel, on peut aussi lui envoyer des messages et
 des bêtises à distance depuis une page web.
 
 ## Fonctionnalités
@@ -95,7 +95,7 @@ fois : cliquez sur **OK**, ouvrez **Réglages Système › Confidentialité et s
 |---|---|
 | Clic gauche | Caresser |
 | Glisser | Déplacer (on peut le lancer, il retombe) |
-| Clic droit (ctrl+clic sur Mac) | Menu : manger, boire, jouer, sieste, folie, mouches, réactions, état, renommer, phrases, garde-robe, options |
+| Clic droit (ctrl+clic sur Mac) | Menu : manger, boire, jouer (pelote ou peluche souris), sieste, folie, mouches, réactions, état, renommer, phrases, garde-robe, options |
 | Clic sur une mouche | L'écraser (il n'aime pas qu'on lui vole son goûter) |
 
 Les options permettent de régler la promenade, la fréquence des phrases, le mode FOU, les mouches,

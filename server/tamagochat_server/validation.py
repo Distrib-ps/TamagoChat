@@ -3,7 +3,7 @@ import json
 import re
 
 from .errors import BadRequest
-from .settings import ACCESSORY_SLOTS, ACTIONS, MAX_PHRASES_JSON, SIZES, STAT_KEYS
+from .settings import ACCESSORY_SLOTS, ACTIONS, GIFT_KEYS, MAX_PHRASES_JSON, SIZES, STAT_KEYS
 
 
 def sha256(s):
@@ -40,7 +40,7 @@ def clean_settings(s, with_name):
     name = clip(s.get("name"), 24).strip()
     if name and with_name:
         out["name"] = name
-    for k in ("autowalk", "topmost"):
+    for k in ("autowalk", "topmost", "christmas"):
         if isinstance(s.get(k), bool):
             out[k] = s[k]
     v = s.get("chatter_s")
@@ -55,6 +55,9 @@ def clean_settings(s, with_name):
         out["accessories"] = {k: v for k, v in s["accessories"].items()
                               if k in ACCESSORY_SLOTS and isinstance(v, str)
                               and re.fullmatch(r"[a-z_]{1,20}", v)}
+    if isinstance(s.get("gift_odds"), dict):            # chances des cadeaux de Noël, 0 à 100
+        out["gift_odds"] = {k: v for k, v in s["gift_odds"].items()
+                            if k in GIFT_KEYS and is_int(v, 0, 100)}
     return out
 
 

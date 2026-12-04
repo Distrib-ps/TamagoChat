@@ -59,7 +59,7 @@ FLY_LIFETIME = 45      # secondes avant qu'une mouche s'envole
 FLY_POOL = 5           # mouches max en même temps
 # réglages modifiables depuis la page admin (si le propriétaire l'autorise)
 REMOTE_SETTINGS = ("autowalk", "chatter_s", "crazy_min", "flies_min", "topmost", "size",
-                   "accessories")
+                   "accessories", "christmas", "gift_odds")
 
 DEFAULTS = {
     "name": "Minou",
@@ -76,6 +76,7 @@ DEFAULTS = {
     "accessories": {},   # tenue : {emplacement: accessoire} (voir accessories.py)
     "christmas": False,  # mode Noël (voir christmas.py)
     "christmas_look": "daily",   # tenue de Noël : santa, reindeer, elf, ou une par jour
+    "gift_odds": {},     # chances de chaque cadeau de Noël, réglées par l'utilisateur (christmas.GIFTS)
     "remote_messages": True,   # recevoir messages / actions envoyés depuis le serveur
     "auto_update": True,
     "remote_settings": True,   # autoriser réglages / phrases / jauges modifiés à distance
