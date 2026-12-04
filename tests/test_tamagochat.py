@@ -127,6 +127,23 @@ class TestWardrobe(unittest.TestCase):
                 self.assertIn(f'["{item}", "{text}"]', web)
 
 
+class TestGiftOdds(unittest.TestCase):
+    def test_gift_odds(self):
+        from types import SimpleNamespace
+        from tamagochat.christmas import GIFTS, ChristmasMixin, clean_odds
+        defaults = {k: v for k, (_, v) in GIFTS.items()}
+        self.assertEqual(sum(defaults.values()), 100)
+        self.assertEqual(clean_odds(None), defaults)
+        # valeurs bornées, inconnues ignorées, manquantes ou invalides remises par défaut
+        got = clean_odds({"mouse": 250, "yarn": -3, "snow": "beaucoup", "flies": True, "x": 9})
+        self.assertEqual((got["mouse"], got["yarn"], got["snow"], got["flies"], "x" in got),
+                         (100, 0, 10, 8, False))
+        cat = SimpleNamespace(data={"gift_odds": {k: 0 for k in GIFTS} | {"mouse": 40}})
+        self.assertEqual(ChristmasMixin.gift_odds(cat), {k: 40 if k == "mouse" else 0 for k in GIFTS})
+        cat.data["gift_odds"] = {k: 0 for k in GIFTS}           # tout à 0 : chances par défaut
+        self.assertEqual(ChristmasMixin.gift_odds(cat), defaults)
+
+
 @unittest.skipUnless(sys.platform == "darwin", "macOS seulement")
 class TestMacHttps(unittest.TestCase):
     def test_root_certificates_loaded(self):

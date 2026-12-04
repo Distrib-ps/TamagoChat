@@ -4,6 +4,7 @@ import tkinter as tk
 from tkinter import messagebox, ttk
 
 from . import accessories, desktop, sprites as sp
+from .christmas import GIFTS, clean_odds
 from . import theme as th
 from .render import draw_runs, pixel_runs
 from .config import ICON_FILE, STATS, STAT_COLORS, STAT_LABELS
@@ -134,6 +135,77 @@ class DialogsMixin:
         redraw()
         x, y = self.root.winfo_pointerxy()
         w.geometry(f"+{max(0, x - 180)}+{max(0, y - 420)}")
+        w.after(50, w.focus_force)
+
+    def open_gift_odds(self):
+        """Contenu des cadeaux de Noël : une réglette par cadeau et la chance qui en découle
+        (« sur 100 cadeaux »). Chaque changement s'applique tout de suite."""
+        if self.odds_win and self.odds_win.winfo_exists():
+            self.odds_win.lift()
+            return
+        w = self.odds_win = tk.Toplevel(self.root)
+        w.title("Les cadeaux du père Noël")
+        w.resizable(False, False)
+        w.attributes("-topmost", True)
+        w.configure(bg=th.PAPER)
+        try:
+            w.iconbitmap(ICON_FILE)
+        except Exception:
+            pass
+        d = self.dpi
+        font, small = desktop.font(10), desktop.font(9)
+        label = dict(bg=th.PAPER, fg=th.INK, font=font)
+        button = dict(bg=th.PAPER, fg=th.INK, activebackground=th.HOVER, activeforeground=th.INK,
+                      relief="solid", bd=1, font=desktop.font(10, "bold"), cursor="hand2")
+        tk.Label(w, text=f"Ce que le père Noël met dans les cadeaux de {self.data['name']} :",
+                 anchor="w", **label).grid(row=0, column=0, columnspan=3, sticky="w",
+                                           padx=20, pady=(16, 8))
+        values = {k: tk.IntVar(value=v) for k, v in clean_odds(self.data.get("gift_odds")).items()}
+        shares = {k: tk.StringVar() for k in GIFTS}
+        note = tk.StringVar()
+
+        def refresh():
+            odds = {k: v.get() for k, v in values.items()}
+            total = sum(odds.values())
+            used = odds if total else {k: v for k, (_, v) in GIFTS.items()}   # tout à 0 : défaut
+            for k, v in used.items():
+                shares[k].set(f"{round(100 * v / sum(used.values()))} %")
+            note.set("Tout est à 0 : les cadeaux reprennent les chances par défaut." if not total
+                     else "Mets 0 pour ne plus jamais avoir ce cadeau.")
+
+        def changed(_=None):
+            self.data["gift_odds"] = {k: v.get() for k, v in values.items()}
+            self.save()
+            refresh()
+
+        def reset():
+            for k, (_, default) in GIFTS.items():
+                values[k].set(default)
+            changed()
+
+        for i, (key, (name, _)) in enumerate(GIFTS.items(), start=1):
+            tk.Label(w, text=name, anchor="w", **label).grid(row=i, column=0, sticky="w",
+                                                            padx=(20, 10))
+            tk.Scale(w, from_=0, to=100, resolution=5, orient="horizontal", showvalue=False,
+                     variable=values[key], command=changed, length=int(170 * d),
+                     bg=th.PAPER, fg=th.INK, troughcolor=th.HOVER, activebackground=th.ACCENT,
+                     highlightthickness=0, bd=1, sliderrelief="solid", cursor="hand2").grid(
+                row=i, column=1, pady=4)
+            tk.Label(w, textvariable=shares[key], width=5, anchor="e", **label).grid(
+                row=i, column=2, padx=(6, 20))
+        row = len(GIFTS) + 1
+        tk.Label(w, textvariable=note, bg=th.PAPER, fg=th.MUTED, font=small, anchor="w").grid(
+            row=row, column=0, columnspan=3, sticky="w", padx=20, pady=(6, 0))
+        actions = tk.Frame(w, bg=th.PAPER)
+        actions.grid(row=row + 1, column=0, columnspan=3, pady=(10, 16))
+        tk.Button(actions, text="Par défaut", command=reset, padx=10, **button).pack(side="left", padx=4)
+        tk.Button(actions, text="Ouvrir un cadeau", command=self.start_gift, padx=10,
+                  **button).pack(side="left", padx=4)
+        tk.Button(actions, text="Fermer", command=w.destroy, padx=10, **button).pack(side="left", padx=4)
+        w.bind("<Escape>", lambda _: w.destroy())
+        refresh()
+        x, y = self.root.winfo_pointerxy()
+        w.geometry(f"+{max(0, x - 200)}+{max(0, y - 380)}")
         w.after(50, w.focus_force)
 
     def open_rename(self):

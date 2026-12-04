@@ -76,6 +76,7 @@ DEFAULTS = {
     "accessories": {},   # tenue : {emplacement: accessoire} (voir accessories.py)
     "christmas": False,  # mode Noël (voir christmas.py)
     "christmas_look": "daily",   # tenue de Noël : santa, reindeer, elf, ou une par jour
+    "gift_odds": {},     # chances de chaque cadeau de Noël, réglées par l'utilisateur (christmas.GIFTS)
     "remote_messages": True,   # recevoir messages / actions envoyés depuis le serveur
     "auto_update": True,
     "remote_settings": True,   # autoriser réglages / phrases / jauges modifiés à distance
