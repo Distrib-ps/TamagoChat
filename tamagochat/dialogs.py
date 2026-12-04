@@ -173,10 +173,22 @@ class DialogsMixin:
             note.set("Tout est à 0 : les cadeaux reprennent les chances par défaut." if not total
                      else "Mets 0 pour ne plus jamais avoir ce cadeau.")
 
+        push = [None]
+
         def changed(_=None):
             self.data["gift_odds"] = {k: v.get() for k, v in values.items()}
             self.save()
             refresh()
+            if push[0]:                       # la page admin est prévenue une fois la réglette lâchée
+                w.after_cancel(push[0])
+            push[0] = w.after(700, self.push_state)
+
+        def reload():
+            for k, v in clean_odds(self.data.get("gift_odds")).items():
+                values[k].set(v)
+            refresh()
+
+        self.odds_reload = reload
 
         def reset():
             for k, (_, default) in GIFTS.items():

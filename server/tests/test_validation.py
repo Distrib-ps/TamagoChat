@@ -19,6 +19,11 @@ class ValidationTest(unittest.TestCase):
         self.assertNotIn("name", clean_settings(raw, with_name=False))
         self.assertEqual(clean_settings({"chatter_s": 0}, False), {"chatter_s": 0})
         self.assertEqual(clean_settings("x", False), {})
+        # mode Noël et chances des cadeaux : clés connues, entiers de 0 à 100
+        odds = {"mouse": 40, "yarn": 0, "snow": 101, "flies": True, "x": 5, "love": "beaucoup"}
+        self.assertEqual(clean_settings({"christmas": True, "gift_odds": odds}, False),
+                         {"christmas": True, "gift_odds": {"mouse": 40, "yarn": 0}})
+        self.assertEqual(clean_settings({"christmas": "oui"}, False), {})
 
     def test_stats(self):
         self.assertEqual(clean_stats({"bonheur": 120, "energie": -3, "satiete": True, "x": 5}),

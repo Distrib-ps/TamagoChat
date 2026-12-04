@@ -10,6 +10,7 @@ import threading
 import urllib.request
 
 from . import accessories, desktop, ed25519
+from .christmas import clean_odds
 from .config import (APP_VERSION, FLY_POOL, FROZEN, REMOTE_SETTINGS, SERVER_URL, SIDE, SIZES, STATS,
                      TOP, UPDATE_PUBKEY)
 from .phrases import PHRASES, PHRASE_CATEGORIES
@@ -155,7 +156,8 @@ class RemoteMixin:
                 "accept": bool(d["remote_messages"]),
                 "auto_update": bool(d["auto_update"]),
                 "allow_settings": bool(d["remote_settings"]),
-                "settings": {k: d[k] for k in REMOTE_SETTINGS},
+                "settings": {k: clean_odds(d[k]) if k == "gift_odds" else d[k]
+                             for k in REMOTE_SETTINGS},
                 "_prev": self.phrases_rev, "_phrases": self.phrases_payload(),
                 "platform": desktop.NAME}
 
@@ -232,6 +234,12 @@ class RemoteMixin:
         if "accessories" in s:                # tenue complète choisie dans la page admin
             d["accessories"] = accessories.clean(s["accessories"])
             self.last_scene = None
+        if isinstance(s.get("christmas"), bool) and s["christmas"] != self.christmas():
+            self.set_christmas(s["christmas"])
+        if isinstance(s.get("gift_odds"), dict):    # chances des cadeaux de Noël
+            d["gift_odds"] = clean_odds(s["gift_odds"])
+            if self.odds_win and self.odds_win.winfo_exists():
+                self.odds_reload()                  # la fenêtre ouverte suit le changement
         if s.get("size") in SIZES and s["size"] != d["size"]:
             d["size"] = s["size"]
             self.apply_size(keep_ground=self.state != "hidden")   # caché : ne pas le montrer

@@ -25,15 +25,16 @@ GIFT_X = SIDE + CAT_W + 1             # le cadeau se pose à droite du chat (en 
 GIFT_FLOOR = CH - len(sp.GIFT_BOX)    # haut de la boîte posée par terre
 GIFT_LAND, GIFT_POP, GIFT_END = int(0.7 * FPS), int(2.0 * FPS), int(4.2 * FPS)
 GIFT_MINUTES = (20, 40)               # passage du père Noël (avec un cadeau)
-# ce qu'il peut y avoir dans un cadeau : clé -> (libellé, chances par défaut sur 100) ;
+# ce qu'il peut y avoir dans un cadeau : clé -> (libellé, chances par défaut sur 100, par pas
+# de 5 comme les réglettes) ;
 # l'utilisateur les règle dans Noël > Contenu des cadeaux (data["gift_odds"])
 GIFTS = {
     "yarn": ("Pelote de Noël", 35),
     "mouse": ("Peluche souris", 20),
     "love": ("Paquet de câlins", 15),
-    "treat": ("Croquettes de Noël", 12),
+    "treat": ("Croquettes de Noël", 10),
     "snow": ("Neige", 10),
-    "flies": ("Mouches", 8),
+    "flies": ("Mouches", 10),
 }
 
 

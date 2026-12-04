@@ -59,7 +59,7 @@ FLY_LIFETIME = 45      # secondes avant qu'une mouche s'envole
 FLY_POOL = 5           # mouches max en même temps
 # réglages modifiables depuis la page admin (si le propriétaire l'autorise)
 REMOTE_SETTINGS = ("autowalk", "chatter_s", "crazy_min", "flies_min", "topmost", "size",
-                   "accessories")
+                   "accessories", "christmas", "gift_odds")
 
 DEFAULTS = {
     "name": "Minou",
