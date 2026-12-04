@@ -1,3 +1,9 @@
+## [1.10.0](https://github.com/Distrib-ps/TamagoChat/compare/v1.9.0...v1.10.0) (2026-12-04)
+
+### Features
+
+* peluche souris dans le menu, chances des cadeaux réglables (app et page admin) ([#21](https://github.com/Distrib-ps/TamagoChat/issues/21)) ([bae80f2](https://github.com/Distrib-ps/TamagoChat/commit/bae80f2663d50ffd76ea97e4c77650a440543326))
+
 ## [1.9.0](https://github.com/Distrib-ps/TamagoChat/compare/v1.8.0...v1.9.0) (2026-12-03)
 
 ### Features
