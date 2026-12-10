@@ -44,8 +44,18 @@ STAT_LABELS = {"satiete": "Satiété", "hydratation": "Hydratation",
                "bonheur": "Bonheur", "energie": "Énergie"}
 STAT_COLORS = {"satiete": "#e8a23c", "hydratation": "#4fa3e0",
                "bonheur": "#e8557a", "energie": "#7bc46a"}
-DECAY_PER_S = {"satiete": 100 / (3 * 3600), "hydratation": 100 / (2.5 * 3600),
-               "bonheur": 100 / (2 * 3600), "energie": 100 / (5 * 3600)}
+# baisse des jauges à la vitesse « Normale » (jauge pleine -> vide), multipliée par NEED_SPEEDS
+DECAY_PER_S = {"satiete": 100 / (6 * 3600), "hydratation": 100 / (5 * 3600),
+               "bonheur": 100 / (4 * 3600), "energie": 100 / (10 * 3600)}
+# vitesse des besoins (Options) : libellé -> multiplicateur ; « Rapide » = le rythme d'avant la 1.11
+NEED_SPEEDS = [("Très lente", 0.25), ("Lente", 0.5), ("Normale", 1), ("Rapide", 2)]
+
+
+def need_hours(mult):
+    """Heures pour que la satiété passe de 100 à 0 à cette vitesse."""
+    return round(100 / DECAY_PER_S["satiete"] / 3600 / mult, 1)
+
+
 SLEEP_GAIN_PER_S = 100 / (6 * 60)   # une sieste de 6 min recharge tout
 SIZES = {"Petit": 0.75, "Moyen": 1.0, "Grand": 1.5}
 CHATTER_PRESETS = [("Très souvent (~30 s)", 30), ("Souvent (~1 min)", 60),
@@ -59,7 +69,7 @@ FLY_LIFETIME = 45      # secondes avant qu'une mouche s'envole
 FLY_POOL = 5           # mouches max en même temps
 # réglages modifiables depuis la page admin (si le propriétaire l'autorise)
 REMOTE_SETTINGS = ("autowalk", "chatter_s", "crazy_min", "flies_min", "topmost", "size",
-                   "accessories", "christmas", "gift_odds")
+                   "accessories", "christmas", "gift_odds", "needs_speed")
 
 DEFAULTS = {
     "name": "Minou",
@@ -72,6 +82,7 @@ DEFAULTS = {
     "flies_min": 8,      # délai moyen entre deux apparitions de mouches (0 = jamais)
     "topmost": True,
     "size": "Moyen",
+    "needs_speed": 1,    # vitesse à laquelle il a faim, soif... (NEED_SPEEDS)
     "phrases": {},   # catégories personnalisées : {clé: [phrases]}
     "accessories": {},   # tenue : {emplacement: accessoire} (voir accessories.py)
     "christmas": False,  # mode Noël (voir christmas.py)

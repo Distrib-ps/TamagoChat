@@ -42,6 +42,7 @@ ACTIONS = ("crazy", "flies", "sleep", "wake", "pet", "feed", "drink", "play", "m
            "crazy_xl", "swarm", "love", "jump", "drop", "screen", "mouse", "hide", "plush",
            "groom", "stretch", "sneeze", "chase_tail", "cross_eyed")
 SIZES = ("Petit", "Moyen", "Grand")
+NEED_SPEEDS = (0.25, 0.5, 1, 2)                           # vitesse des besoins (config.NEED_SPEEDS)
 ACCESSORY_SLOTS = ("hat", "glasses", "neck", "body")      # la liste des accessoires est dans l'app
 GIFT_KEYS = ("yarn", "mouse", "love", "treat", "snow", "flies")   # cadeaux de Noël (christmas.GIFTS)
 MAX_PHRASES_JSON = 200_000

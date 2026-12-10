@@ -11,7 +11,7 @@ import urllib.request
 
 from . import accessories, desktop, ed25519
 from .christmas import clean_odds
-from .config import (APP_VERSION, FLY_POOL, FROZEN, REMOTE_SETTINGS, SERVER_URL, SIDE, SIZES, STATS,
+from .config import (APP_VERSION, FLY_POOL, FROZEN, NEED_SPEEDS, REMOTE_SETTINGS, SERVER_URL, SIDE, SIZES, STATS,
                      TOP, UPDATE_PUBKEY)
 from .phrases import PHRASES, PHRASE_CATEGORIES
 from .reactions import REACTIONS
@@ -234,6 +234,9 @@ class RemoteMixin:
         if "accessories" in s:                # tenue complète choisie dans la page admin
             d["accessories"] = accessories.clean(s["accessories"])
             self.last_scene = None
+        v = s.get("needs_speed")
+        if v in [m for _, m in NEED_SPEEDS] and not isinstance(v, bool):
+            d["needs_speed"] = v
         if isinstance(s.get("christmas"), bool) and s["christmas"] != self.christmas():
             self.set_christmas(s["christmas"])
         if isinstance(s.get("gift_odds"), dict):    # chances des cadeaux de Noël

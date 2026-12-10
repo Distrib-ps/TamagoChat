@@ -24,6 +24,10 @@ class ValidationTest(unittest.TestCase):
         self.assertEqual(clean_settings({"christmas": True, "gift_odds": odds}, False),
                          {"christmas": True, "gift_odds": {"mouse": 40, "yarn": 0}})
         self.assertEqual(clean_settings({"christmas": "oui"}, False), {})
+        # vitesse des besoins : une des vitesses prévues seulement
+        self.assertEqual(clean_settings({"needs_speed": 0.5}, False), {"needs_speed": 0.5})
+        for bad in (3, True, "1", 0):
+            self.assertEqual(clean_settings({"needs_speed": bad}, False), {})
 
     def test_stats(self):
         self.assertEqual(clean_stats({"bonheur": 120, "energie": -3, "satiete": True, "x": 5}),

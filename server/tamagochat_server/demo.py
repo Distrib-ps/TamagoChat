@@ -18,7 +18,7 @@ PHRASES = {
     "custom": [],
 }
 SETTINGS = {"autowalk": True, "topmost": True, "chatter_s": 180, "crazy_min": 10,
-            "flies_min": 8, "size": "Moyen",
+            "flies_min": 8, "size": "Moyen", "needs_speed": 1,
             "accessories": {"hat": "party", "glasses": "round", "neck": "bowtie"}, "christmas": True,
             "gift_odds": {"yarn": 35, "mouse": 20, "love": 15, "treat": 10, "snow": 10, "flies": 10}}
 # (nom, version, en ligne, état, accepte les réglages à distance)

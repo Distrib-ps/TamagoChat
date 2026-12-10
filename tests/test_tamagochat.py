@@ -127,6 +127,35 @@ class TestWardrobe(unittest.TestCase):
                 self.assertIn(f'["{item}", "{text}"]', web)
 
 
+class TestNeedSpeeds(unittest.TestCase):
+    def test_speeds(self):
+        from types import SimpleNamespace
+        from tamagochat.behavior import BehaviorMixin
+        from tamagochat.config import DECAY_PER_S, NEED_SPEEDS, need_hours
+        self.assertEqual(need_hours(1), 6)                     # ventre vide en 6 h à « Normale »
+        root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        with open(os.path.join(root, "web", "src", "constants.js"), encoding="utf-8") as f:
+            web = f.read()
+        with open(os.path.join(root, "server", "tamagochat_server", "settings.py"), encoding="utf-8") as f:
+            server = f.read()
+        self.assertIn(f"NEED_SPEEDS = ({', '.join(str(m) for _, m in NEED_SPEEDS)})", server)
+        for label, mult in NEED_SPEEDS:
+            self.assertIn(f'[{mult}, "{label} ({need_hours(mult):g} h)"]', web)
+        # une heure éveillé : la satiété baisse selon la vitesse ; la sieste recharge pareil
+        for mult in (0.5, 2, "n'importe quoi"):
+            cat = SimpleNamespace(data={"needs_speed": mult}, state="idle",
+                                  stats={"satiete": 100.0, "hydratation": 100.0, "bonheur": 100.0, "energie": 50.0})
+            cat.change = lambda k, d, c=cat: BehaviorMixin.change(c, k, d)
+            cat.needs_speed = lambda c=cat: BehaviorMixin.needs_speed(c)
+            BehaviorMixin.decay(cat, 3600)
+            m = mult if mult in (0.5, 2) else 1
+            self.assertAlmostEqual(100 - cat.stats["satiete"], DECAY_PER_S["satiete"] * 3600 * m)
+            cat.state = "sleep"
+            before = cat.stats["energie"]
+            BehaviorMixin.decay(cat, 60)
+            self.assertGreater(cat.stats["energie"], before + 15)
+
+
 class TestGiftOdds(unittest.TestCase):
     def test_gift_odds(self):
         from types import SimpleNamespace

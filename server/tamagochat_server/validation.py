@@ -3,7 +3,8 @@ import json
 import re
 
 from .errors import BadRequest
-from .settings import ACCESSORY_SLOTS, ACTIONS, GIFT_KEYS, MAX_PHRASES_JSON, SIZES, STAT_KEYS
+from .settings import (ACCESSORY_SLOTS, ACTIONS, GIFT_KEYS, MAX_PHRASES_JSON, NEED_SPEEDS, SIZES,
+                       STAT_KEYS)
 
 
 def sha256(s):
@@ -51,6 +52,9 @@ def clean_settings(s, with_name):
             out[k] = s[k]
     if s.get("size") in SIZES:
         out["size"] = s["size"]
+    v = s.get("needs_speed")
+    if v in NEED_SPEEDS and not isinstance(v, bool):
+        out["needs_speed"] = v
     if isinstance(s.get("accessories"), dict):          # tenue : {emplacement: accessoire}
         out["accessories"] = {k: v for k, v in s["accessories"].items()
                               if k in ACCESSORY_SLOTS and isinstance(v, str)

@@ -3,7 +3,8 @@ import random
 import time
 
 from . import sprites as sp
-from .config import APP_VERSION, CH, CW, DECAY_PER_S, FPS, SIDE, SLEEP_GAIN_PER_S, STATS, TOP
+from .config import (APP_VERSION, CH, CW, DECAY_PER_S, FPS, NEED_SPEEDS, SIDE, SLEEP_GAIN_PER_S,
+                     STATS, TOP)
 from .phrases import NEED_PHRASE, PHRASES
 
 
@@ -12,22 +13,28 @@ class BehaviorMixin:
     def change(self, stat, delta):
         self.stats[stat] = max(0.0, min(100.0, self.stats[stat] + delta))
 
+    def needs_speed(self):
+        """Multiplicateur de la baisse des jauges choisi dans les options (1 = normal)."""
+        v = self.data.get("needs_speed")
+        return v if v in [m for _, m in NEED_SPEEDS] and not isinstance(v, bool) else 1
+
     def decay(self, secs):
         asleep = self.state == "sleep"
+        down = secs * self.needs_speed()          # la sieste, elle, recharge toujours aussi vite
         for k in ("satiete", "hydratation"):
-            self.change(k, -DECAY_PER_S[k] * secs * (0.5 if asleep else 1))
+            self.change(k, -DECAY_PER_S[k] * down * (0.5 if asleep else 1))
         if asleep:
             self.change("energie", SLEEP_GAIN_PER_S * secs)
         else:
-            self.change("energie", -DECAY_PER_S["energie"] * secs)
+            self.change("energie", -DECAY_PER_S["energie"] * down)
             mult = 2 if min(self.stats["satiete"], self.stats["hydratation"]) < 20 else 1
-            self.change("bonheur", -DECAY_PER_S["bonheur"] * secs * mult)
+            self.change("bonheur", -DECAY_PER_S["bonheur"] * down * mult)
 
     def apply_absence(self, secs):
         secs = min(secs, 12 * 3600)
         for k in ("satiete", "hydratation", "bonheur"):
             floor = min(self.stats[k], 15)
-            self.stats[k] = max(floor, self.stats[k] - DECAY_PER_S[k] * secs * 0.5)
+            self.stats[k] = max(floor, self.stats[k] - DECAY_PER_S[k] * secs * 0.5 * self.needs_speed())
         self.change("energie", secs * SLEEP_GAIN_PER_S)  # il a dormi pendant ton absence
 
     def mood_eyes(self):
