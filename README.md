@@ -98,7 +98,8 @@ fois : cliquez sur **OK**, ouvrez **Réglages Système › Confidentialité et s
 | Clic droit (ctrl+clic sur Mac) | Menu : manger, boire, jouer (pelote ou peluche souris), sieste, folie, mouches, réactions, état, renommer, phrases, garde-robe, options |
 | Clic sur une mouche | L'écraser (il n'aime pas qu'on lui vole son goûter) |
 
-Les options permettent de régler la promenade, la fréquence des phrases, le mode FOU, les mouches,
+Les options permettent de régler la promenade, la fréquence des phrases, la vitesse des besoins
+(faim, soif...), le mode FOU, les mouches,
 le premier plan, la taille et le lancement au démarrage.
 
 La sauvegarde (`save.json`) et le journal d'erreurs (`erreurs.log`) se trouvent dans

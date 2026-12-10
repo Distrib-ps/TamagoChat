@@ -3,7 +3,8 @@ from . import desktop
 from .popup_menu import SEPARATOR, Item, PopupMenu
 from .christmas import LOOKS
 from .reactions import REACTION_LABELS
-from .config import APP_VERSION, CHATTER_PRESETS, CRAZY_PRESETS, FLY_PRESETS, SERVER_URL, SIZES
+from .config import (APP_VERSION, CHATTER_PRESETS, CRAZY_PRESETS, FLY_PRESETS, NEED_SPEEDS,
+                     SERVER_URL, SIZES, need_hours)
 
 
 def fmt_delay(secs):
@@ -91,6 +92,10 @@ class MenuMixin:
             Item("Fréquence des phrases spontanées", items=chatter),
             Item("Mode FOU", items=crazy),
             Item("Mouches", items=flies),
+            Item("Vitesse des besoins", items=[
+                Item(f"{label} (ventre vide en {need_hours(mult):g} h)",
+                     lambda m=mult: self.set_opt("needs_speed", m),
+                     radio=self.needs_speed() == mult) for label, mult in NEED_SPEEDS]),
             Item("Mode Noël", lambda: self.set_christmas(not self.christmas()), check=self.christmas()),
             SEPARATOR,
         ]
