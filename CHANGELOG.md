@@ -1,3 +1,9 @@
+## [1.11.0](https://github.com/Distrib-ps/TamagoChat/compare/v1.10.0...v1.11.0) (2026-12-10)
+
+### Features
+
+* besoins deux fois plus lents et vitesse des besoins réglable ([#22](https://github.com/Distrib-ps/TamagoChat/issues/22)) ([6c5fe32](https://github.com/Distrib-ps/TamagoChat/commit/6c5fe321b66ec2dc82bfd0e5c9cb9d55a6f48f28))
+
 ## [1.10.0](https://github.com/Distrib-ps/TamagoChat/compare/v1.9.0...v1.10.0) (2026-12-04)
 
 ### Features
