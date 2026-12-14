@@ -1,3 +1,9 @@
+## [1.12.0](https://github.com/Distrib-ps/TamagoChat/compare/v1.11.0...v1.12.0) (2026-12-14)
+
+### Features
+
+* vaisseau souris et vaisseau télécommandé ([#23](https://github.com/Distrib-ps/TamagoChat/issues/23)) ([3059464](https://github.com/Distrib-ps/TamagoChat/commit/30594644cbf2dcbc5684318debae610f593eaf03))
+
 ## [1.11.0](https://github.com/Distrib-ps/TamagoChat/compare/v1.10.0...v1.11.0) (2026-12-10)
 
 ### Features
