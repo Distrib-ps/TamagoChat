@@ -344,7 +344,7 @@ export const ICONS = {
     "KKKKCKKKK",
     "....C....",
   ],
-  car: [
+  ship: [
     "....KK...",
     "...KQqK..",
     "...KQQKK.",
@@ -354,6 +354,17 @@ export const ICONS = {
     "KNNNNNNQQ",
     ".KKKKKKK.",
     ".........",
+  ],
+  remote: [
+    ".......R.",
+    "......K..",
+    ".....K...",
+    "..KKKKK..",
+    "..KkkkK..",
+    "..KkRkK..",
+    "..KkkkK..",
+    "..KkGkK..",
+    "..KKKKK..",
   ],
   plush: [
     ".........",

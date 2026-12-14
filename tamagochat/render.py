@@ -151,7 +151,8 @@ class RenderMixin:
             full = self.st_t < self.st_len * 0.7
             self.blit(("water", full), lambda: sp.BOWL_WATER if full else sp.BOWL_FOOD_EMPTY,
                       SIDE - 13, CH - 6)
-        reaction = self.gift_sprite() or self.reaction_sprite() or self.ride_sprite()
+        reaction = (self.gift_sprite() or self.reaction_sprite() or self.ride_sprite()
+                    or self.rc_sprite())
         if reaction:                     # toilette, étirement... (le sprite peut être plus haut)
             key, build, lift = reaction
         else:
@@ -164,7 +165,9 @@ class RenderMixin:
             rows = art[p["kind"]]
             self.blit((p["kind"],), lambda rows=rows: rows, p["x"], p["y"])
         self.blit(key, build, SIDE, TOP - lift)
-        for key, build, ux, uy in self.reaction_extras() + self.christmas_extras() + self.ride_extras():
+        extras = (self.reaction_extras() + self.christmas_extras() + self.ride_extras()
+                  + self.rc_extras())
+        for key, build, ux, uy in extras:
             self.blit(key, build, ux, uy)
         if st == "play" and self.yarn:
             key, rows = sp.toy_sprite(self.yarn, self.t)   # pelote (de Noël) ou peluche souris

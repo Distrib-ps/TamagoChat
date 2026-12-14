@@ -22,12 +22,12 @@ from .menu import MenuMixin
 from .reactions import ReactionsMixin
 from .remote import Remote, RemoteMixin
 from .render import RenderMixin
-from .ride import RideMixin
+from .ride import RemoteControlMixin, RideMixin
 from .storage import load_save, log_error
 
 
 class App(BehaviorMixin, ActionsMixin, HuntMixin, ReactionsMixin, ChristmasMixin, RideMixin,
-          RemoteMixin, RenderMixin, MenuMixin, DialogsMixin):
+          RemoteControlMixin, RemoteMixin, RenderMixin, MenuMixin, DialogsMixin):
     def __init__(self):
         self.data = load_save()
         self.stats = self.data["stats"]
@@ -44,7 +44,9 @@ class App(BehaviorMixin, ActionsMixin, HuntMixin, ReactionsMixin, ChristmasMixin
         self.runs = {}                       # segments de pixels par sprite (voir render.py)
         self.chase_spin = 0                  # durée de la course après sa queue (reactions.py)
         self.ladybug = None                  # coccinelle sur laquelle il louche (reactions.py)
-        self.ride = None                     # tour en voiture souris (ride.py)
+        self.ride = None                     # tour en vaisseau souris (ride.py)
+        self.rc = None                       # vaisseau télécommandé (ride.py)
+        self.mini_ship = None
         self.gift, self.gift_next = None, 0.0   # cadeau du mode Noël (christmas.py)
         self.gift_yarn = "candy"             # pelote de Noël du prochain cadeau
         self.sleigh = None                   # traîneau du père Noël (créé au premier passage)
@@ -219,6 +221,8 @@ class App(BehaviorMixin, ActionsMixin, HuntMixin, ReactionsMixin, ChristmasMixin
             wins.append(self.bubble.win)
         if self.sleigh and self.sleigh.active:
             wins.append(self.sleigh.win)
+        if self.mini_ship and self.mini_ship.active:
+            wins.append(self.mini_ship.win)
         for w in (self.stats_win, self.phrases_win, self.reply_win, self.wardrobe_win, self.odds_win):
             if w is not None and w.winfo_exists():
                 wins.append(w)
@@ -296,6 +300,8 @@ class App(BehaviorMixin, ActionsMixin, HuntMixin, ReactionsMixin, ChristmasMixin
         self.bubble.follow()
 
     def set_state(self, state, length=0):
+        if state != "rc" and self.rc is not None:     # vaisseau télécommandé interrompu : on le range
+            self.stop_rc()
         self.state, self.st_t, self.st_len = state, 0, length
         if state != "walk":
             self.walk_fast = False

@@ -200,7 +200,7 @@ ICONS = {
         ".KKKKKKK.",
         ".........",
     ],
-    "car": [
+    "ship": [
         "....KK...",
         "...KQqK..",
         "...KQQKK.",
@@ -210,6 +210,17 @@ ICONS = {
         "KNNNNNNQQ",
         ".KKKKKKK.",
         ".........",
+    ],
+    "remote": [
+        ".......R.",
+        "......K..",
+        ".....K...",
+        "..KKKKK..",
+        "..KkkkK..",
+        "..KkRkK..",
+        "..KkkkK..",
+        "..KkGkK..",
+        "..KKKKK..",
     ],
     "gift": [
         "..GG.GG..",

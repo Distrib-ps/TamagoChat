@@ -32,11 +32,11 @@ PALETTE = {
     "f": "#e8455a",  # yeux de mouche
     "A": "#a8a2b8",  # peluche souris
     "a": "#d4cfe0",  # peluche souris clair
-    "U": "#8e9cc6",  # voiture souris
-    "u": "#c3cce8",  # voiture souris : reflet
-    "N": "#66739e",  # voiture souris : ombre
-    "Q": "#f39a7f",  # voiture souris : nez et oreille
-    "q": "#ffc4b0",  # voiture souris : reflet du nez
+    "U": "#8e9cc6",  # vaisseau souris
+    "u": "#c3cce8",  # vaisseau souris : reflet
+    "N": "#66739e",  # vaisseau souris : ombre
+    "Q": "#f39a7f",  # vaisseau souris : nez et oreille
+    "q": "#ffc4b0",  # vaisseau souris : reflet du nez
 }
 
 
@@ -535,9 +535,9 @@ MOUSE_TOY = [
 ]
 
 
-# ---------------------------------------------------------------- voiture souris
-def make_mouse_car():
-    """Voiture souris vue de côté, tournée vers la droite : siège ouvert à l'arrière, tête de
+# ---------------------------------------------------------------- vaisseau souris
+def make_mouse_ship():
+    """Vaisseau souris vu de côté, tournée vers la droite : siège ouvert à l'arrière, tête de
     souris à l'avant (gros nez, oreille ronde, moustaches) et une patte devant."""
     W, H = 44, 20
     g = [["."] * W for _ in range(H)]
@@ -581,8 +581,8 @@ def make_mouse_car():
     return ["".join(r) for r in g]
 
 
-MOUSE_CAR = make_mouse_car()                 # tournée vers la droite
-MOUSE_CAR_LEFT = flip(MOUSE_CAR)
+MOUSE_SHIP = make_mouse_ship()                 # tournée vers la droite
+MOUSE_SHIP_LEFT = flip(MOUSE_SHIP)
 
 
 def toy_sprite(toy, t=0):
@@ -645,6 +645,59 @@ SPARKLE = [
     ".GGG.",
     "..G..",
 ]
+
+
+def make_mini_ship():
+    """Vaisseau souris miniature (télécommandé), tourné vers la droite, avec une petite souris
+    grise assise dedans. Couleurs en aplats, contour seulement autour de l'ensemble."""
+    W, H = 28, 15
+    g = [["."] * W for _ in range(H)]
+    def ell(cx, cy, rx, ry):
+        return {(x, y) for y in range(H) for x in range(W)
+                if ((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2 <= 1}
+    def rect(x0, y0, x1, y1):
+        return {(x, y) for y in range(y0, y1 + 1) for x in range(x0, x1 + 1)}
+    def fill(cells, ch):
+        for x, y in cells:
+            if 0 <= x < W and 0 <= y < H:
+                g[y][x] = ch
+    # la souris pilote, assise à l'arrière
+    fill(ell(8, 5.2, 3.2, 2.8), "A")
+    fill(ell(6.2, 2.2, 1.6, 1.6), "P")
+    g[5][10] = "E"; g[6][12] = "P"; g[4][7] = "a"; g[4][8] = "a"
+    # carrosserie, avec un rebord sombre au-dessus
+    body = rect(1, 8, 17, 13) | ell(2.4, 8.5, 2.4, 4.5) | ell(19.5, 9, 6.5, 4.8)
+    fill(body, "U")
+    for x, y in body:
+        if (x, y - 1) not in body and 0 <= y < H:
+            g[y][x] = "K"
+    fill(ell(16.5, 5, 2.3, 2.3), "Q")               # oreille ronde
+    g[4][16] = "q"
+    fill(ell(25.8, 10, 1.7, 1.7), "Q")              # gros nez
+    g[9][25] = "q"
+    for x, y in body:
+        if g[y][x] == "U" and y >= 12:
+            g[y][x] = "N"
+        elif g[y][x] == "U" and y == 9 and x < 15:
+            g[y][x] = "u"
+    g[7][22] = "E"; g[8][22] = "E"
+    for x, y in ((20, 10), (21, 11), (22, 11), (23, 10)):
+        g[y][x] = "K"
+    return add_outline(["".join(r) for r in g], "K", around="".join(set("".join("".join(r) for r in g)) - {"."}))
+
+
+MINI_SHIP = make_mini_ship()                 # tourné vers la droite
+MINI_SHIP_LEFT = flip(MINI_SHIP)
+REMOTE = [                                   # télécommande (antenne, bouton rouge qui clignote)
+    ".....R",
+    "....K.",
+    "...K..",
+    "KKKKKK",
+    "KkRkkK",
+    "KkkkGK",
+    "KKKKKK",
+]
+REMOTE_BLINK = points(REMOTE, [(2, 4, "r"), (5, 0, "r")])
 
 
 def sprite_size(rows):

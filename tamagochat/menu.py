@@ -38,7 +38,8 @@ class MenuMixin:
             Item("Donner à boire", self.act_drink, icon="water"),
             Item("Jouer avec la pelote", self.act_play, icon="yarn"),
             Item("Jouer avec la peluche souris", self.act_plush, icon="plush"),
-            Item("Tour en voiture souris", self.start_ride, icon="car"),
+            Item("Tour en vaisseau souris", self.start_ride, icon="ship"),
+            Item("Vaisseau télécommandé", self.start_rc, icon="remote"),
             Item("Le réveiller", self.act_sleep, icon="wake") if self.state == "sleep"
             else Item("Faire une sieste", self.act_sleep, icon="sleep"),
             Item("Le calmer !" if self.state == "crazy" else "Crise de folie !", self.act_crazy,
