@@ -120,6 +120,9 @@ class BehaviorMixin:
         if s["energie"] < 30 and random.random() < 0.15:
             self.set_state("sleep")
             return
+        if s["energie"] > 30 and random.random() < 0.015:   # de temps en temps : vaisseau souris
+            random.choice((self.start_ride, self.start_rc))()
+            return
         if s["energie"] > 15 and random.random() < 0.08:   # toilette, étirement, atchoum...
             self.start_reaction()
             return

@@ -32,6 +32,11 @@ PALETTE = {
     "f": "#e8455a",  # yeux de mouche
     "A": "#a8a2b8",  # peluche souris
     "a": "#d4cfe0",  # peluche souris clair
+    "U": "#8e9cc6",  # vaisseau souris
+    "u": "#c3cce8",  # vaisseau souris : reflet
+    "N": "#66739e",  # vaisseau souris : ombre
+    "Q": "#f39a7f",  # vaisseau souris : nez et oreille
+    "q": "#ffc4b0",  # vaisseau souris : reflet du nez
 }
 
 
@@ -530,6 +535,56 @@ MOUSE_TOY = [
 ]
 
 
+# ---------------------------------------------------------------- vaisseau souris
+def make_mouse_ship():
+    """Vaisseau souris vu de côté, tournée vers la droite : siège ouvert à l'arrière, tête de
+    souris à l'avant (gros nez, oreille ronde, moustaches) et une patte devant."""
+    W, H = 44, 20
+    g = [["."] * W for _ in range(H)]
+    ok = lambda x, y: 0 <= x < W and 0 <= y < H
+    def ell(cx, cy, rx, ry):
+        return {(x, y) for y in range(H) for x in range(W)
+                if ((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2 <= 1}
+    def rect(x0, y0, x1, y1):
+        return {(x, y) for y in range(y0, y1 + 1) for x in range(x0, x1 + 1)}
+    def paint(cells, fill, edge="K"):
+        """Remplit la forme et trace son contour (pixels de la forme touchant l'extérieur)."""
+        for x, y in cells:
+            border = any((x + dx, y + dy) not in cells for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)))
+            if ok(x, y):
+                g[y][x] = edge if border else fill
+    body = (rect(3, 10, 30, 18) | rect(2, 11, 2, 17) | ell(4.5, 10, 4, 7.5) | ell(31, 11, 9.5, 7.8))
+    paint(body, "U")
+    paint(ell(25, 4.6, 3.9, 3.9), "Q")                         # oreille ronde
+    paint(ell(40.4, 12, 3.1, 3.1), "Q")                        # gros nez
+    paint(ell(33.5, 17.6, 3.4, 2.1), "U")                      # patte avant
+    for x in range(W):                                         # ombre en bas, reflet sur le bord
+        for y in range(H):
+            if g[y][x] == "U" and y >= 16:
+                g[y][x] = "N"
+    for x in range(4, 31):
+        if g[11][x] == "U":
+            g[11][x] = "u"
+    for x, y in ((31, 5), (32, 5), (33, 5), (30, 6), (4, 4), (3, 5), (24, 2), (23, 3), (39, 10), (40, 10), (39, 11), (32, 17)):
+        if g[y][x] in "UQN":
+            g[y][x] = {"U": "u", "Q": "q", "N": "u"}[g[y][x]]
+    g[5][26] = "K"                                             # point dans l'oreille
+    for x, y in ((34, 6), (35, 5), (36, 6)):                   # sourcil
+        g[y][x] = "K"
+    for x, y in ((35, 8), (35, 9), (36, 9), (36, 8)):          # oeil
+        g[y][x] = "E"
+    g[8][36] = "S"
+    for x, y in ((32, 13), (33, 14), (34, 14), (35, 13)):   # sourire
+        g[y][x] = "K"
+    for x, y in ((37, 9), (38, 8), (37, 15), (38, 16)):         # moustaches (autour du nez)
+        g[y][x] = "K"
+    return ["".join(r) for r in g]
+
+
+MOUSE_SHIP = make_mouse_ship()                 # tournée vers la droite
+MOUSE_SHIP_LEFT = flip(MOUSE_SHIP)
+
+
 def toy_sprite(toy, t=0):
     """(clé, dessin) du jouet de la partie (dict de actions.act_play) : pelote, pelote de Noël
     ou peluche souris, tournée dans le sens où elle file et qui fait des culbutes en l'air."""
@@ -590,6 +645,59 @@ SPARKLE = [
     ".GGG.",
     "..G..",
 ]
+
+
+def make_mini_ship():
+    """Vaisseau souris miniature (télécommandé), tourné vers la droite, avec une petite souris
+    grise assise dedans. Couleurs en aplats, contour seulement autour de l'ensemble."""
+    W, H = 28, 15
+    g = [["."] * W for _ in range(H)]
+    def ell(cx, cy, rx, ry):
+        return {(x, y) for y in range(H) for x in range(W)
+                if ((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2 <= 1}
+    def rect(x0, y0, x1, y1):
+        return {(x, y) for y in range(y0, y1 + 1) for x in range(x0, x1 + 1)}
+    def fill(cells, ch):
+        for x, y in cells:
+            if 0 <= x < W and 0 <= y < H:
+                g[y][x] = ch
+    # la souris pilote, assise à l'arrière
+    fill(ell(8, 5.2, 3.2, 2.8), "A")
+    fill(ell(6.2, 2.2, 1.6, 1.6), "P")
+    g[5][10] = "E"; g[6][12] = "P"; g[4][7] = "a"; g[4][8] = "a"
+    # carrosserie, avec un rebord sombre au-dessus
+    body = rect(1, 8, 17, 13) | ell(2.4, 8.5, 2.4, 4.5) | ell(19.5, 9, 6.5, 4.8)
+    fill(body, "U")
+    for x, y in body:
+        if (x, y - 1) not in body and 0 <= y < H:
+            g[y][x] = "K"
+    fill(ell(16.5, 5, 2.3, 2.3), "Q")               # oreille ronde
+    g[4][16] = "q"
+    fill(ell(25.8, 10, 1.7, 1.7), "Q")              # gros nez
+    g[9][25] = "q"
+    for x, y in body:
+        if g[y][x] == "U" and y >= 12:
+            g[y][x] = "N"
+        elif g[y][x] == "U" and y == 9 and x < 15:
+            g[y][x] = "u"
+    g[7][22] = "E"; g[8][22] = "E"
+    for x, y in ((20, 10), (21, 11), (22, 11), (23, 10)):
+        g[y][x] = "K"
+    return add_outline(["".join(r) for r in g], "K", around="".join(set("".join("".join(r) for r in g)) - {"."}))
+
+
+MINI_SHIP = make_mini_ship()                 # tourné vers la droite
+MINI_SHIP_LEFT = flip(MINI_SHIP)
+REMOTE = [                                   # télécommande (antenne, bouton rouge qui clignote)
+    ".....R",
+    "....K.",
+    "...K..",
+    "KKKKKK",
+    "KkRkkK",
+    "KkkkGK",
+    "KKKKKK",
+]
+REMOTE_BLINK = points(REMOTE, [(2, 4, "r"), (5, 0, "r")])
 
 
 def sprite_size(rows):

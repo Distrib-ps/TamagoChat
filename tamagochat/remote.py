@@ -313,6 +313,10 @@ class RemoteMixin:
                 self.yarn = None
                 self.set_state("idle")
             self.start_gift(surprise="mouse")
+        elif action == "ship":
+            self.start_ride()
+        elif action == "rc":
+            self.start_rc()
         elif action == "meow":
             self.say_text(random.choice(["Miaou !", "MIAOU !", "Miaaaou ?", "Mrrrp !"]),
                           priority=True)

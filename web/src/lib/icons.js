@@ -28,6 +28,11 @@ export const PALETTE = {
   w: "#f4f6f8",
   A: "#a8a2b8",
   a: "#d4cfe0",
+  U: "#8e9cc6",
+  u: "#c3cce8",
+  N: "#66739e",
+  Q: "#f39a7f",
+  q: "#ffc4b0",
 };
 
 export const ICONS = {
@@ -338,6 +343,28 @@ export const ICONS = {
     "KVGVVVvVK",
     "KKKKCKKKK",
     "....C....",
+  ],
+  ship: [
+    "....KK...",
+    "...KQqK..",
+    "...KQQKK.",
+    "K..KKKUUK",
+    "KUKUUUEUK",
+    "KUUUUUUQQ",
+    "KNNNNNNQQ",
+    ".KKKKKKK.",
+    ".........",
+  ],
+  remote: [
+    ".......R.",
+    "......K..",
+    ".....K...",
+    "..KKKKK..",
+    "..KkkkK..",
+    "..KkRkK..",
+    "..KkkkK..",
+    "..KkGkK..",
+    "..KKKKK..",
   ],
   plush: [
     ".........",
