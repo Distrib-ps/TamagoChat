@@ -19,7 +19,7 @@
 
 Minou se promène au-dessus de la barre des tâches (Windows) ou du Dock (macOS). On le caresse, on le
 nourrit, il parle, chasse les mouches, fait sa toilette, s'étire, éternue, court après sa queue, louche
-sur une coccinelle et pique des crises de folie. On l'habille comme on veut : chapeau, lunettes,
+sur une coccinelle, fait des tours en voiture souris et pique des crises de folie. On l'habille comme on veut : chapeau, lunettes,
 nœud papillon ou écharpe, pull. En décembre, un mode Noël le met en fête : tenue de père Noël, de
 renne ou de lutin, averses de neige, traîneau du père Noël qui lui lâche des cadeaux (pelotes de toutes tailles, peluche souris
 qu'il poursuit et serre contre lui... dans les proportions qu'on choisit), compte à rebours, menu et bulle décorés. Avec le serveur optionnel, on peut aussi lui envoyer des messages et
@@ -95,7 +95,7 @@ fois : cliquez sur **OK**, ouvrez **Réglages Système › Confidentialité et s
 |---|---|
 | Clic gauche | Caresser |
 | Glisser | Déplacer (on peut le lancer, il retombe) |
-| Clic droit (ctrl+clic sur Mac) | Menu : manger, boire, jouer (pelote ou peluche souris), sieste, folie, mouches, réactions, état, renommer, phrases, garde-robe, options |
+| Clic droit (ctrl+clic sur Mac) | Menu : manger, boire, jouer (pelote ou peluche souris), tour en voiture souris, sieste, folie, mouches, réactions, état, renommer, phrases, garde-robe, options |
 | Clic sur une mouche | L'écraser (il n'aime pas qu'on lui vole son goûter) |
 
 Les options permettent de régler la promenade, la fréquence des phrases, la vitesse des besoins
@@ -201,7 +201,7 @@ Un petit serveur Linux (un VPS suffit, ~40 Mo de RAM) avec nginx apporte :
 
 - **la page admin** `https://<serveur>/admin`, protégée par mot de passe : messages, soins, bêtises
   (folie XXL, nuée de mouches, grand saut, chute du ciel, changement d'écran, chasse à la souris,
-  cache-cache), réactions (toilette, étirement, atchoum, course après sa queue, loucher), réglages,
+  voiture souris, cache-cache), réactions (toilette, étirement, atchoum, course après sa queue, loucher), réglages,
   garde-robe, jauges, phrases et réponses des amis ;
 - **la distribution des mises à jour**, toujours vérifiées par leur signature.
 

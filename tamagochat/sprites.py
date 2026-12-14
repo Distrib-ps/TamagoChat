@@ -32,6 +32,11 @@ PALETTE = {
     "f": "#e8455a",  # yeux de mouche
     "A": "#a8a2b8",  # peluche souris
     "a": "#d4cfe0",  # peluche souris clair
+    "U": "#8e9cc6",  # voiture souris
+    "u": "#c3cce8",  # voiture souris : reflet
+    "N": "#66739e",  # voiture souris : ombre
+    "Q": "#f39a7f",  # voiture souris : nez et oreille
+    "q": "#ffc4b0",  # voiture souris : reflet du nez
 }
 
 
@@ -528,6 +533,56 @@ MOUSE_TOY = [
     ".K.KAAAAAAaaaaaKK..",
     "..KKKKKKKKKKKKKK...",
 ]
+
+
+# ---------------------------------------------------------------- voiture souris
+def make_mouse_car():
+    """Voiture souris vue de côté, tournée vers la droite : siège ouvert à l'arrière, tête de
+    souris à l'avant (gros nez, oreille ronde, moustaches) et une patte devant."""
+    W, H = 44, 20
+    g = [["."] * W for _ in range(H)]
+    ok = lambda x, y: 0 <= x < W and 0 <= y < H
+    def ell(cx, cy, rx, ry):
+        return {(x, y) for y in range(H) for x in range(W)
+                if ((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2 <= 1}
+    def rect(x0, y0, x1, y1):
+        return {(x, y) for y in range(y0, y1 + 1) for x in range(x0, x1 + 1)}
+    def paint(cells, fill, edge="K"):
+        """Remplit la forme et trace son contour (pixels de la forme touchant l'extérieur)."""
+        for x, y in cells:
+            border = any((x + dx, y + dy) not in cells for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)))
+            if ok(x, y):
+                g[y][x] = edge if border else fill
+    body = (rect(3, 10, 30, 18) | rect(2, 11, 2, 17) | ell(4.5, 10, 4, 7.5) | ell(31, 11, 9.5, 7.8))
+    paint(body, "U")
+    paint(ell(25, 4.6, 3.9, 3.9), "Q")                         # oreille ronde
+    paint(ell(40.4, 12, 3.1, 3.1), "Q")                        # gros nez
+    paint(ell(33.5, 17.6, 3.4, 2.1), "U")                      # patte avant
+    for x in range(W):                                         # ombre en bas, reflet sur le bord
+        for y in range(H):
+            if g[y][x] == "U" and y >= 16:
+                g[y][x] = "N"
+    for x in range(4, 31):
+        if g[11][x] == "U":
+            g[11][x] = "u"
+    for x, y in ((31, 5), (32, 5), (33, 5), (30, 6), (4, 4), (3, 5), (24, 2), (23, 3), (39, 10), (40, 10), (39, 11), (32, 17)):
+        if g[y][x] in "UQN":
+            g[y][x] = {"U": "u", "Q": "q", "N": "u"}[g[y][x]]
+    g[5][26] = "K"                                             # point dans l'oreille
+    for x, y in ((34, 6), (35, 5), (36, 6)):                   # sourcil
+        g[y][x] = "K"
+    for x, y in ((35, 8), (35, 9), (36, 9), (36, 8)):          # oeil
+        g[y][x] = "E"
+    g[8][36] = "S"
+    for x, y in ((32, 13), (33, 14), (34, 14), (35, 13)):   # sourire
+        g[y][x] = "K"
+    for x, y in ((37, 9), (38, 8), (37, 15), (38, 16)):         # moustaches (autour du nez)
+        g[y][x] = "K"
+    return ["".join(r) for r in g]
+
+
+MOUSE_CAR = make_mouse_car()                 # tournée vers la droite
+MOUSE_CAR_LEFT = flip(MOUSE_CAR)
 
 
 def toy_sprite(toy, t=0):

@@ -39,7 +39,7 @@ MAX_CATS = 500
 MESSAGE_TTL = 7 * 86400
 STAT_KEYS = ("satiete", "hydratation", "bonheur", "energie")
 ACTIONS = ("crazy", "flies", "sleep", "wake", "pet", "feed", "drink", "play", "meow",
-           "crazy_xl", "swarm", "love", "jump", "drop", "screen", "mouse", "hide", "plush",
+           "crazy_xl", "swarm", "love", "jump", "drop", "screen", "mouse", "hide", "plush", "car",
            "groom", "stretch", "sneeze", "chase_tail", "cross_eyed")
 SIZES = ("Petit", "Moyen", "Grand")
 NEED_SPEEDS = (0.25, 0.5, 1, 2)                           # vitesse des besoins (config.NEED_SPEEDS)

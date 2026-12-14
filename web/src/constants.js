@@ -5,7 +5,8 @@ export const ACTION_GROUPS = [
   ["Bêtises", [["crazy", "Crise de folie", "crazy"], ["crazy_xl", "Folie XXL (30 s)", "crazy"],
                ["flies", "Mouches", "flies"], ["swarm", "Nuée de mouches", "flies"], ["jump", "Grand saut", "jump"],
                ["drop", "Tomber du ciel", "comet"], ["screen", "Changer d'écran", "screen"],
-               ["mouse", "Chasser la souris", "mouse"], ["hide", "Cache-cache", "box"]]],
+               ["mouse", "Chasser la souris", "mouse"], ["car", "Voiture souris", "car"],
+               ["hide", "Cache-cache", "box"]]],
   ["Réactions", [["groom", "Toilette", "tongue"], ["stretch", "Étirement", "star"], ["sneeze", "Atchoum", "sneeze"],
                  ["chase_tail", "Courir après sa queue", "spiral"], ["cross_eyed", "Loucher", "eyes"]]],
 ];
@@ -18,7 +19,7 @@ export const STATES = {
   hunt: "chasse une mouche", drag: "est porté", fall: "tombe", hidden: "joue à cache-cache",
   groom: "fait sa toilette", stretch: "s'étire", sneeze: "éternue", chase_tail: "court après sa queue",
   cross_eyed: "louche sur une coccinelle", play_plush: "joue avec sa peluche souris",
-  gift: "ouvre un cadeau", lick_snow: "attrape des flocons",
+  gift: "ouvre un cadeau", lick_snow: "attrape des flocons", ride: "fait un tour en voiture souris",
 };
 
 // cadeaux de Noël : [clé, libellé, chances par défaut sur 100] (les mêmes que christmas.GIFTS)

@@ -70,10 +70,11 @@ class TestReactions(unittest.TestCase):
             server = f.read()
         with open(os.path.join(root, "web", "src", "constants.js"), encoding="utf-8") as f:
             admin = f.read()
-        for kind in REACTIONS + ("plush",):                  # action à distance acceptée et affichée
+        for kind in REACTIONS + ("plush", "car"):           # action à distance acceptée et affichée
             self.assertIn(f'"{kind}"', server)
             self.assertIn(f'["{kind}"', admin)
         self.assertIn("play_plush:", admin)                  # état « joue avec sa peluche »
+        self.assertIn("ride:", admin)                        # état « fait un tour en voiture souris »
 
 
 class TestMenuIcons(unittest.TestCase):
@@ -200,7 +201,7 @@ class TestChristmas(unittest.TestCase):
     def test_sprites_and_theme(self):
         for rows in (sprites.FLAKE, sprites.FLAKE_BIG, sprites.GIFT_LID, sprites.GIFT_BOX,
                      sprites.GIFT_OPEN, sprites.HOLLY, sprites.make_sleigh(0), sprites.make_sleigh(1, "left"),
-                     sprites.MOUSE_TOY,
+                     sprites.MOUSE_TOY, sprites.MOUSE_CAR, sprites.MOUSE_CAR_LEFT,
                      *(rows for _, rows in sprites.XMAS_YARNS.values())):
             self.assertEqual(len({len(r) for r in rows}), 1)
             self.assertTrue(set("".join(rows)) <= set(sprites.PALETTE) | {"."})

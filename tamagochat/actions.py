@@ -12,7 +12,7 @@ class ActionsMixin:
     def busy(self):
         if self.state == "hunt" and self.hunt and self.hunt["phase"] == "air":
             return True
-        return self.state in ("eat", "drink", "play", "drag", "fall", "crazy")
+        return self.state in ("eat", "drink", "play", "drag", "fall", "crazy", "ride")
 
     def act_crazy(self, xl=False):
         if self.state == "crazy":      # le calmer (ou, en XXL, prolonger la crise)
@@ -115,7 +115,7 @@ class ActionsMixin:
     # ---------------------------------------------------------- pouvoirs à distance
     def take_over(self):
         """Interrompt ce qu'il faisait (pelote, folie, chasse...) pour un pouvoir à distance."""
-        self.yarn = self.crazy = self.hunt = self.after_land = None
+        self.yarn = self.crazy = self.hunt = self.after_land = self.ride = None
         self.vx = self.vy = 0.0
 
     def big_jump(self):

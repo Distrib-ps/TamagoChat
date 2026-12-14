@@ -22,11 +22,12 @@ from .menu import MenuMixin
 from .reactions import ReactionsMixin
 from .remote import Remote, RemoteMixin
 from .render import RenderMixin
+from .ride import RideMixin
 from .storage import load_save, log_error
 
 
-class App(BehaviorMixin, ActionsMixin, HuntMixin, ReactionsMixin, ChristmasMixin, RemoteMixin,
-          RenderMixin, MenuMixin, DialogsMixin):
+class App(BehaviorMixin, ActionsMixin, HuntMixin, ReactionsMixin, ChristmasMixin, RideMixin,
+          RemoteMixin, RenderMixin, MenuMixin, DialogsMixin):
     def __init__(self):
         self.data = load_save()
         self.stats = self.data["stats"]
@@ -43,6 +44,7 @@ class App(BehaviorMixin, ActionsMixin, HuntMixin, ReactionsMixin, ChristmasMixin
         self.runs = {}                       # segments de pixels par sprite (voir render.py)
         self.chase_spin = 0                  # durée de la course après sa queue (reactions.py)
         self.ladybug = None                  # coccinelle sur laquelle il louche (reactions.py)
+        self.ride = None                     # tour en voiture souris (ride.py)
         self.gift, self.gift_next = None, 0.0   # cadeau du mode Noël (christmas.py)
         self.gift_yarn = "candy"             # pelote de Noël du prochain cadeau
         self.sleigh = None                   # traîneau du père Noël (créé au premier passage)
@@ -316,7 +318,7 @@ class App(BehaviorMixin, ActionsMixin, HuntMixin, ReactionsMixin, ChristmasMixin
         dx, dy = e.x_root - d["sx"], e.y_root - d["sy"]
         if not d["moved"] and dx * dx + dy * dy > 25:
             d["moved"] = True
-            self.yarn = self.crazy = self.after_land = self.hunt = None
+            self.yarn = self.crazy = self.after_land = self.hunt = self.ride = None
             self.set_state("drag")
             self.say("drag", chance=0.35)
         if d["moved"]:

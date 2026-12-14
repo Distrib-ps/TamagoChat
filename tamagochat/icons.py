@@ -200,6 +200,17 @@ ICONS = {
         ".KKKKKKK.",
         ".........",
     ],
+    "car": [
+        "....KK...",
+        "...KQqK..",
+        "...KQQKK.",
+        "K..KKKUUK",
+        "KUKUUUEUK",
+        "KUUUUUUQQ",
+        "KNNNNNNQQ",
+        ".KKKKKKK.",
+        ".........",
+    ],
     "gift": [
         "..GG.GG..",
         "...GGG...",
